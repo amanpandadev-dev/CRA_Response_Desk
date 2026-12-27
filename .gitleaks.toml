@@ -4,3 +4,8 @@ useDefault = true
 [[allowlists]]
 description = "Published fictional values: the demo password and the local development roles"
 paths = ['''synthetic-data/demo-users\.json''', '''scripts/roles\.sql''', '''scripts/dev\.sh''', '''backend/tests/''']
+[[allowlists]]
+description = "The demo password by its exact value, where the demo data is generated"
+condition = "AND"
+paths = ['''^synthetic-data/generate\.py$''']
+regexes = ['''^Synthetic-Desk-2026$''']
