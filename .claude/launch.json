@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "desk", "runtimeExecutable": "bash", "runtimeArgs": ["scripts/dev.sh", "api"], "port": 8080 } ] }

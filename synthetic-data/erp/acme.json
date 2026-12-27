@@ -1,0 +1,95 @@
+{
+ "note": "Fictional ERP export",
+ "rows": [
+  {
+   "id": "A-1001",
+   "product": "RX-100",
+   "version": "4.2",
+   "customer": "Kassel Logistik (fictional)",
+   "contact": "it@kassel-logistik.example",
+   "country": "DE",
+   "units": 840,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "A-1002",
+   "product": "RX-100",
+   "version": "4.2",
+   "customer": "Stadtwerke Lindau (fictional)",
+   "contact": "netz@sw-lindau.example",
+   "country": "DE",
+   "units": 400,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "A-1003",
+   "product": "RX-100",
+   "version": "4.2",
+   "customer": "Réseau Moselle (fictional)",
+   "contact": "noc@reseau-moselle.example",
+   "country": "FR",
+   "units": 610,
+   "confidence": "likely"
+  },
+  {
+   "id": "A-1004",
+   "product": "RX-100",
+   "version": null,
+   "customer": "Handel Nord (fictional)",
+   "contact": "it@handel-nord.example",
+   "country": "DE",
+   "units": 85,
+   "confidence": "unknown"
+  },
+  {
+   "id": "A-1005",
+   "product": "RX-100",
+   "version": "4.1",
+   "customer": "Alpenhotel Gruppe (fictional)",
+   "contact": "it@alpenhotel.example",
+   "country": "AT",
+   "units": 120,
+   "confidence": "likely"
+  },
+  {
+   "id": "A-1006",
+   "product": "RX-200",
+   "version": "2.0",
+   "customer": "Büro Wien (fictional)",
+   "contact": "it@buero-wien.example",
+   "country": "AT",
+   "units": 60,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "A-1007",
+   "product": "RX-200",
+   "version": "2.0",
+   "customer": "Kanzlei Main (fictional)",
+   "contact": "it@kanzlei-main.example",
+   "country": "DE",
+   "units": 220,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "A-1008",
+   "product": "CAM-5",
+   "version": "2.0",
+   "customer": "Parkhaus Köln (fictional)",
+   "contact": "technik@parkhaus-koeln.example",
+   "country": "DE",
+   "units": 310,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "A-1009",
+   "product": "CAM-5",
+   "version": "2.0",
+   "customer": "Hotel Costa (fictional)",
+   "contact": "it@hotel-costa.example",
+   "country": "ES",
+   "units": 45,
+   "confidence": "likely"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "note": "The PRD's rule: a licence outside the allow list fails the build until a named approver signs. Fill in approved_by and approved_on (YYYY-MM-DD) only after that person agreed.",
+  "exceptions": [
+    {
+      "package": "python:psycopg",
+      "licence": "LGPL-3.0-only",
+      "why": "Procrastinate, the queue the PRD chose, needs it. Used unmodified as a separate library. A lawyer should confirm this is fine if the image is given to customers.",
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "package": "python:psycopg-binary",
+      "licence": "LGPL-3.0-only",
+      "why": "Procrastinate, the queue the PRD chose, needs it. Used unmodified as a separate library. A lawyer should confirm this is fine if the image is given to customers.",
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "package": "python:psycopg-pool",
+      "licence": "LGPL-3.0-only",
+      "why": "Procrastinate, the queue the PRD chose, needs it. Used unmodified as a separate library. A lawyer should confirm this is fine if the image is given to customers.",
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "package": "python:certifi",
+      "licence": "MPL-2.0",
+      "why": "The list of trusted certificate authorities. Used unmodified by the HTTP client.",
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "package": "python:meteorjson",
+      "licence": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "why": "Comes with LangGraph, which the PRD chose. Used unmodified.",
+      "approved_by": null,
+      "approved_on": null
+    }
+  ]
+}

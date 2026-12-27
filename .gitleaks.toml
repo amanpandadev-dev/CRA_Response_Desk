@@ -1,0 +1,6 @@
+title = "CRA Response Desk"
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Published fictional values: the demo password and the local development roles"
+paths = ['''synthetic-data/demo-users\.json''', '''scripts/roles\.sql''', '''scripts/dev\.sh''', '''backend/tests/''']

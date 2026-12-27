@@ -1,0 +1,132 @@
+{
+ "note": "Fictional people. These accounts exist only after the demo seed has run.",
+ "password": "Synthetic-Desk-2026",
+ "users": [
+  {
+   "organisation": "acme",
+   "email": "lena.vogt@acme.example",
+   "name": "Lena Vogt",
+   "role": "analyst",
+   "duties": [],
+   "note": "Opens and works cases"
+  },
+  {
+   "organisation": "acme",
+   "email": "jonas.ried@acme.example",
+   "name": "Jonas Ried",
+   "role": "analyst",
+   "duties": [
+    "backup_analyst"
+   ],
+   "note": "Backup analyst"
+  },
+  {
+   "organisation": "acme",
+   "email": "marta.klein@acme.example",
+   "name": "Marta Klein",
+   "role": "approver",
+   "duties": [
+    "representative"
+   ],
+   "note": "Approves and is the named representative"
+  },
+  {
+   "organisation": "acme",
+   "email": "paul.brandt@acme.example",
+   "name": "Paul Brandt",
+   "role": "approver",
+   "duties": [
+    "backup_approver"
+   ],
+   "note": "Backup approver"
+  },
+  {
+   "organisation": "acme",
+   "email": "ines.roth@acme.example",
+   "name": "Ines Roth",
+   "role": "approver",
+   "duties": [
+    "manager"
+   ],
+   "note": "Manager, last escalation"
+  },
+  {
+   "organisation": "acme",
+   "email": "tom.seidel@acme.example",
+   "name": "Tom Seidel",
+   "role": "tenant_admin",
+   "duties": [],
+   "note": "Manages users, products and AI"
+  },
+  {
+   "organisation": "acme",
+   "email": "eva.lang@acme.example",
+   "name": "Eva Lang",
+   "role": "auditor",
+   "duties": [],
+   "note": "Reads and exports proof"
+  },
+  {
+   "organisation": "halden",
+   "email": "sara.lind@halden.example",
+   "name": "Sara Lind",
+   "role": "analyst",
+   "duties": [],
+   "note": "Second company"
+  },
+  {
+   "organisation": "halden",
+   "email": "nils.berg@halden.example",
+   "name": "Nils Berg",
+   "role": "approver",
+   "duties": [
+    "representative",
+    "manager"
+   ],
+   "note": "Second company"
+  },
+  {
+   "organisation": "halden",
+   "email": "admin@halden.example",
+   "name": "Karin Holm",
+   "role": "tenant_admin",
+   "duties": [],
+   "note": "Second company"
+  },
+  {
+   "organisation": "meridia",
+   "email": "luc.morel@meridia.example",
+   "name": "Luc Morel",
+   "role": "analyst",
+   "duties": [],
+   "note": "Third company"
+  },
+  {
+   "organisation": "meridia",
+   "email": "claire.petit@meridia.example",
+   "name": "Claire Petit",
+   "role": "approver",
+   "duties": [
+    "representative",
+    "manager"
+   ],
+   "note": "Third company"
+  },
+  {
+   "organisation": "meridia",
+   "email": "admin@meridia.example",
+   "name": "Hugo Blanc",
+   "role": "tenant_admin",
+   "duties": [],
+   "note": "Third company"
+  },
+  {
+   "organisation": "platform",
+   "email": "ops@platform.example",
+   "name": "Dev Rao",
+   "role": "operator",
+   "duties": [],
+   "note": "Platform operations, no case access"
+  }
+ ]
+}

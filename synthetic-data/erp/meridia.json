@@ -1,0 +1,35 @@
+{
+ "note": "Fictional ERP export",
+ "rows": [
+  {
+   "id": "M-1",
+   "product": "MG-1",
+   "version": "7.1",
+   "customer": "Clinique du Lac (fictional)",
+   "contact": "dsi@clinique-du-lac.example",
+   "country": "FR",
+   "units": 75,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "M-2",
+   "product": "MG-1",
+   "version": "7.1",
+   "customer": "Ospedale Riva (fictional)",
+   "contact": "it@ospedale-riva.example",
+   "country": "IT",
+   "units": 40,
+   "confidence": "likely"
+  },
+  {
+   "id": "M-3",
+   "product": "MG-CLINIC",
+   "version": "5.0",
+   "customer": "Clinique du Lac (fictional)",
+   "contact": "dsi@clinique-du-lac.example",
+   "country": "FR",
+   "units": 12,
+   "confidence": "confirmed"
+  }
+ ]
+}

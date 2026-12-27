@@ -1,0 +1,67 @@
+{
+  "version": "enisa-glossary-1.6",
+  "source": "ENISA CRA SRP glossary v1.6, 21 Oct 2026",
+  "note": "The stage mapping is an assumption until it is checked against the live platform.",
+  "stages": {
+    "early_warning": [
+      {"key": "notification_type", "label": "Notification type", "by": "rule", "facts": ["notification_type"], "required": true},
+      {"key": "title", "label": "Title", "by": "ai", "facts": ["notification_type", "vulnerability_id", "affected_component", "affected_products", "incident_nature"], "required": true, "max": 160, "help": "One line naming the issue and the product."},
+      {"key": "summary", "label": "Summary", "by": "ai", "facts": ["vulnerability_id", "affected_component", "affected_products", "member_states", "exploitation_evidence", "incident_nature", "aware_at"], "required": true, "max": 1200, "help": "What happened, to which product, and where it is available."},
+      {"key": "manufacturer", "label": "Manufacturer", "by": "rule", "facts": ["manufacturer"], "required": true},
+      {"key": "member_states", "label": "Member States where the product is available", "by": "rule", "facts": ["member_states"], "required": true},
+      {"key": "products", "label": "Product names and versions", "by": "rule", "facts": ["affected_products"], "required": true},
+      {"key": "aware_at", "label": "Date the manufacturer became aware", "by": "rule", "facts": ["aware_at"], "required": true},
+      {"key": "malicious_act", "label": "Is a malicious act suspected?", "by": "rule", "facts": ["malicious_act_suspected"], "required": true, "only": "incident"}
+    ],
+    "notification": [
+      {"key": "title", "label": "Title", "by": "ai", "facts": ["notification_type", "vulnerability_id", "affected_component", "affected_products", "incident_nature"], "required": true, "max": 160, "help": "One line naming the issue and the product."},
+      {"key": "general_information", "label": "General information about the vulnerability", "by": "ai", "facts": ["vulnerability_id", "affected_component", "vulnerability_description", "affected_products", "exploitation_evidence"], "required": true, "max": 2000, "only": "vulnerability", "help": "The nature of the vulnerability and of the exploit."},
+      {"key": "incident_nature", "label": "Nature of the incident", "by": "ai", "facts": ["incident_nature", "affected_products", "exploitation_evidence"], "required": true, "max": 2000, "only": "incident", "help": "What the incident is and what it affects."},
+      {"key": "initial_assessment", "label": "Initial assessment", "by": "ai", "facts": ["severity", "units_affected", "member_states", "exploitation_evidence", "affected_products"], "required": true, "max": 2000, "help": "How serious it looks and how far it reaches."},
+      {"key": "products", "label": "Product names and versions", "by": "rule", "facts": ["affected_products"], "required": true},
+      {"key": "member_states", "label": "Member States where the product is available", "by": "rule", "facts": ["member_states"], "required": true},
+      {"key": "measures_taken", "label": "Corrective or mitigating measures taken so far", "by": "rule", "facts": ["corrective_measure"], "required": false},
+      {"key": "user_measures", "label": "Measures users can take", "by": "rule", "facts": ["user_mitigation"], "required": false}
+    ],
+    "final_report": [
+      {"key": "title", "label": "Title", "by": "ai", "facts": ["notification_type", "vulnerability_id", "affected_component", "affected_products", "incident_nature"], "required": true, "max": 160, "help": "One line naming the issue and the product."},
+      {"key": "description", "label": "Description, severity and impact", "by": "ai", "facts": ["vulnerability_id", "affected_component", "vulnerability_description", "incident_nature", "severity", "affected_products", "units_affected", "member_states", "exploitation_evidence"], "required": true, "max": 3000, "help": "A full description including severity and impact."},
+      {"key": "severity", "label": "Severity", "by": "rule", "facts": ["severity"], "required": true},
+      {"key": "root_cause", "label": "Threat type or root cause", "by": "rule", "facts": ["root_cause"], "required": true, "only": "incident"},
+      {"key": "malicious_actor", "label": "Malicious actor, if known", "by": "rule", "facts": ["malicious_actor"], "required": false},
+      {"key": "fix_available_at", "label": "Date a corrective or mitigating measure became available", "by": "rule", "facts": ["fix_available_at"], "required": true, "only": "vulnerability"},
+      {"key": "corrective_measures", "label": "Corrective measures", "by": "ai", "facts": ["corrective_measure", "fix_available_at", "affected_products"], "needs": ["corrective_measure"], "required": true, "max": 2000, "help": "What was released or changed."},
+      {"key": "user_actions", "label": "What users can do", "by": "ai", "facts": ["user_mitigation", "corrective_measure", "affected_products"], "needs": ["user_mitigation"], "required": true, "max": 2000, "help": "Plain instructions for users."},
+      {"key": "products", "label": "Product names and versions", "by": "rule", "facts": ["affected_products"], "required": true},
+      {"key": "member_states", "label": "Member States where the product is available", "by": "rule", "facts": ["member_states"], "required": true}
+    ],
+    "user_advisory": [
+      {"key": "title", "label": "Title", "by": "ai", "facts": ["vulnerability_id", "affected_component", "affected_products", "incident_nature"], "required": true, "max": 160, "help": "One line a customer understands."},
+      {"key": "products", "label": "Affected products", "by": "rule", "facts": ["affected_products"], "required": true},
+      {"key": "what_happened", "label": "What happened", "by": "ai", "facts": ["vulnerability_id", "affected_component", "vulnerability_description", "incident_nature", "affected_products"], "required": true, "max": 1200, "help": "Plain words, no blame, no customer names."},
+      {"key": "what_to_do", "label": "What to do now", "by": "ai", "facts": ["user_mitigation", "corrective_measure", "affected_products"], "required": true, "max": 1200, "help": "Steps in the order a user should take them."}
+    ]
+  },
+  "facts": {
+    "notification_type": {"label": "Notification type", "type": "text", "by": "rule"},
+    "manufacturer": {"label": "Manufacturer", "type": "text", "by": "rule"},
+    "vulnerability_id": {"label": "Vulnerability identifier", "type": "text", "by": "rule"},
+    "affected_component": {"label": "Affected component", "type": "text", "by": "rule"},
+    "affected_products": {"label": "Affected products", "type": "list", "by": "rule"},
+    "member_states": {"label": "Member States", "type": "countries", "by": "rule"},
+    "units_affected": {"label": "Units affected", "type": "text", "by": "rule"},
+    "aware_at": {"label": "Became aware", "type": "datetime", "by": "rule"},
+    "member_states_added": {"label": "Member States added by hand", "type": "countries", "by": "person"},
+    "vulnerability_description": {"label": "Vulnerability description", "type": "text", "by": "both"},
+    "severity": {"label": "Severity", "type": "text", "by": "both"},
+    "exploitation_evidence": {"label": "Evidence of exploitation", "type": "text", "by": "both"},
+    "customer_firmware_version": {"label": "Firmware version at the reporting customer", "type": "text", "by": "person"},
+    "incident_nature": {"label": "Nature of the incident", "type": "text", "by": "person"},
+    "malicious_act_suspected": {"label": "Malicious act suspected", "type": "choice", "options": ["Yes", "No", "Not known yet"], "by": "person"},
+    "root_cause": {"label": "Threat type or root cause", "type": "text", "by": "person"},
+    "malicious_actor": {"label": "Malicious actor", "type": "text", "by": "person"},
+    "corrective_measure": {"label": "Corrective or mitigating measure", "type": "text", "by": "person"},
+    "user_mitigation": {"label": "What users can do", "type": "text", "by": "person"},
+    "fix_available_at": {"label": "Fix available since", "type": "datetime", "by": "person"}
+  }
+}

@@ -1,0 +1,22 @@
+[project]
+name = "cra-response-desk"
+version = "0.1.0"
+description = "CRA Article 14 reporting desk: cases, clocks, drafts, approvals and proof"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi", "uvicorn", "pydantic", "pydantic-settings",
+  "psycopg[binary,pool]", "procrastinate", "langgraph", "anthropic",
+  "cryptography", "python-multipart", "packaging", "httpx",
+]
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "time-machine", "ruff"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "B", "S", "UP", "I"]
+ignore = ["S101", "S608", "B008", "E501"]
+[tool.uv]
+package = false

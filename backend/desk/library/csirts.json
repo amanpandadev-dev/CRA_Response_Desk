@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-14.1",
+  "note": "National CSIRTs by Member State. Confirm the coordinator against the list ENISA publishes before filing.",
+  "countries": {
+    "AT": ["Austria", "CERT.at"], "BE": ["Belgium", "Centre for Cybersecurity Belgium"], "BG": ["Bulgaria", "CERT Bulgaria"],
+    "HR": ["Croatia", "National CERT (CARNET)"], "CY": ["Cyprus", "National CSIRT-CY"], "CZ": ["Czechia", "GovCERT.CZ (NÚKIB)"],
+    "DK": ["Denmark", "CFCS"], "EE": ["Estonia", "CERT-EE"], "FI": ["Finland", "NCSC-FI"], "FR": ["France", "CERT-FR (ANSSI)"],
+    "DE": ["Germany", "CERT-Bund (BSI)"], "GR": ["Greece", "National CSIRT of Greece"], "HU": ["Hungary", "NCSC Hungary"],
+    "IE": ["Ireland", "CSIRT-IE (NCSC)"], "IT": ["Italy", "CSIRT Italia (ACN)"], "LV": ["Latvia", "CERT.LV"],
+    "LT": ["Lithuania", "CERT-LT (NCSC)"], "LU": ["Luxembourg", "CIRCL"], "MT": ["Malta", "CSIRTMalta"],
+    "NL": ["Netherlands", "NCSC-NL"], "PL": ["Poland", "CERT Polska"], "PT": ["Portugal", "CERT.PT"],
+    "RO": ["Romania", "DNSC"], "SK": ["Slovakia", "SK-CERT"], "SI": ["Slovenia", "SI-CERT"],
+    "ES": ["Spain", "INCIBE-CERT"], "SE": ["Sweden", "CERT-SE"]
+  }
+}

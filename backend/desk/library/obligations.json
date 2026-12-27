@@ -1,0 +1,48 @@
+{
+  "id": "cra-art14",
+  "version": "2026-12-14.1",
+  "regulation": "Regulation (EU) 2024/2847, Article 14",
+  "counting": "Calendar hours, days and months in UTC. Weekends and holidays are not skipped.",
+  "to_verify": [
+    "Whether the Regulation counts calendar hours, and how weekends and holidays are treated",
+    "The exact trigger wording of the 72-hour deadline for vulnerabilities",
+    "Reminder times, which are starting values to test with a manufacturer"
+  ],
+  "stages": {
+    "early_warning": {
+      "label": "Early warning", "article": {"vulnerability": "Art. 14(2)(a)", "incident": "Art. 14(4)(a)"},
+      "after": [],
+      "clock": {"vulnerability": {"from": "awareness", "hours": 24}, "incident": {"from": "awareness", "hours": 24}},
+      "reminders": [
+        {"level": "reminder", "hours_left": 12, "to": "team"},
+        {"level": "backup", "hours_left": 6, "to": "backup_approver"},
+        {"level": "manager", "hours_left": 2, "to": "manager"}
+      ]
+    },
+    "notification": {
+      "label": "72-hour notification", "article": {"vulnerability": "Art. 14(2)(b)", "incident": "Art. 14(4)(b)"},
+      "after": ["early_warning"],
+      "clock": {"vulnerability": {"from": "awareness", "hours": 72}, "incident": {"from": "awareness", "hours": 72}},
+      "reminders": [
+        {"level": "reminder", "hours_left": 24, "to": "team"},
+        {"level": "backup", "hours_left": 12, "to": "backup_approver"},
+        {"level": "manager", "hours_left": 4, "to": "manager"}
+      ]
+    },
+    "final_report": {
+      "label": "Final report", "article": {"vulnerability": "Art. 14(2)(c)", "incident": "Art. 14(4)(c)"},
+      "after": ["early_warning", "notification"],
+      "clock": {"vulnerability": {"from": "fix_available", "days": 14}, "incident": {"from": "notification_filed", "months": 1}},
+      "reminders": [
+        {"level": "reminder", "hours_left": 120, "to": "team"},
+        {"level": "backup", "hours_left": 48, "to": "backup_approver"},
+        {"level": "manager", "hours_left": 24, "to": "manager"}
+      ]
+    }
+  },
+  "undecided_awareness_hours": 4,
+  "undecided_match_hours": 4,
+  "manual_form_when_hours_left": 2,
+  "max_ai_drafts_per_document": 3,
+  "max_investigations_per_case": 3
+}

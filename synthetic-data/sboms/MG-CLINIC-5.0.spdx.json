@@ -1,0 +1,68 @@
+{
+ "spdxVersion": "SPDX-2.3",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "MG-CLINIC-5.0",
+ "comment": "Synthetic",
+ "packages": [
+  {
+   "SPDXID": "SPDXRef-0",
+   "name": "com.fasterxml.jackson.core:jackson-databind",
+   "versionInfo": "2.17.2",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.17.2"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-1",
+   "name": "io.netty:netty-handler",
+   "versionInfo": "4.1.115.Final",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/io.netty/netty-handler@4.1.115.Final"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-2",
+   "name": "org.springframework:spring-beans",
+   "versionInfo": "5.3.17",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/org.springframework/spring-beans@5.3.17"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-3",
+   "name": "org.springframework:spring-webmvc",
+   "versionInfo": "5.3.17",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/org.springframework/spring-webmvc@5.3.17"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-4",
+   "name": "org.apache.tomcat.embed:tomcat-embed-core",
+   "versionInfo": "9.0.96",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@9.0.96"
+    }
+   ]
+  }
+ ]
+}

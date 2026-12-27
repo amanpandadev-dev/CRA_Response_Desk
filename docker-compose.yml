@@ -1,0 +1,88 @@
+# The whole Desk on one machine: docker compose up --build, then http://localhost:8080
+# Run scripts/make-env.sh first. It writes .env with random secrets.
+x-desk: &desk
+  image: cra-response-desk:local
+  build: .
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &env
+    DESK_DATABASE_URL: postgresql://desk_app:${DESK_APP_PASSWORD:?run scripts/make-env.sh}@db:5432/desk
+    DESK_SESSION_SECRET: ${DESK_SESSION_SECRET:?run scripts/make-env.sh}
+    DESK_CHECKPOINT_KEY: ${DESK_CHECKPOINT_KEY:?run scripts/make-env.sh}
+    DESK_ENCRYPTION_KEY: ${DESK_ENCRYPTION_KEY:?run scripts/make-env.sh}
+    DESK_DEMO_MODE: ${DESK_DEMO_MODE:-false}
+    DESK_COOKIE_SECURE: ${DESK_COOKIE_SECURE:-true}
+    DESK_AI_PROVIDER: ${DESK_AI_PROVIDER:-offline}
+    DESK_AI_MODEL: ${DESK_AI_MODEL:-claude-opus-5-6}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: desk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/make-env.sh}
+      DESK_OWNER_PASSWORD: ${DESK_OWNER_PASSWORD:?run scripts/make-env.sh}
+      DESK_APP_PASSWORD: ${DESK_APP_PASSWORD:?run scripts/make-env.sh}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./deploy/init-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    networks: [inside]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d desk"], interval: 5s, timeout: 3s, retries: 20 }
+
+  migrate: # runs once and stops. The only container that knows the owner's password.
+    <<: *desk
+    restart: "no"
+    command: ["sh", "-c", "python -m desk.cli migrate && if [ \"$$DESK_DEMO_MODE\" = true ]; then python -m desk.cli seed; fi"]
+    environment:
+      <<: *env
+      DESK_OWNER_DATABASE_URL: postgresql://desk_owner:${DESK_OWNER_PASSWORD:?run scripts/make-env.sh}@db:5432/desk
+    volumes: ["files:/data/files", "checkpoints:/data/checkpoints"]
+    networks: [inside]
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *desk
+    ports: ["127.0.0.1:${PORT:-8080}:8080"] # put a TLS proxy in front before anyone else can reach it
+    volumes: ["files:/data/files", "checkpoints:/data/checkpoints:ro"]
+    networks: [inside, outside]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  ai-worker:
+    <<: *desk
+    command: ["python", "-m", "procrastinate", "--app=desk.worker.app", "worker", "--queues=ai,feeds", "--concurrency=4"]
+    volumes: ["files:/data/files"]
+    networks: [inside, outside]
+    healthcheck: &worker-health
+      test: ["CMD", "python", "-m", "procrastinate", "--app=desk.worker.app", "healthchecks"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+
+  clock-worker: # on its own, so a slow model can never delay a deadline. It has no way out to the internet.
+    <<: *desk
+    command: ["python", "-m", "procrastinate", "--app=desk.worker.app", "worker", "--queues=clocks", "--concurrency=1"]
+    volumes: ["checkpoints:/data/checkpoints"]
+    networks: [inside]
+    healthcheck: *worker-health
+
+networks:
+  inside: { internal: true }
+  outside: {}
+volumes:
+  db: {}
+  files: {}
+  checkpoints: {} # in production, put this on storage the database administrators cannot write to

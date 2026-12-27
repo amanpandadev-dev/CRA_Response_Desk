@@ -1,0 +1,35 @@
+{
+ "note": "Fictional ERP export",
+ "rows": [
+  {
+   "id": "H-1",
+   "product": "HV-HUB",
+   "version": "3.4",
+   "customer": "Fastighet Syd (fictional)",
+   "contact": "drift@fastighet-syd.example",
+   "country": "SE",
+   "units": 1900,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "H-2",
+   "product": "HV-HUB",
+   "version": "3.4",
+   "customer": "Bolig Aarhus (fictional)",
+   "contact": "it@bolig-aarhus.example",
+   "country": "DK",
+   "units": 700,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "H-3",
+   "product": "HV-VIEWER",
+   "version": "1.9",
+   "customer": "Fastighet Syd (fictional)",
+   "contact": "drift@fastighet-syd.example",
+   "country": "SE",
+   "units": 260,
+   "confidence": "likely"
+  }
+ ]
+}
