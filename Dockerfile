@@ -17,6 +17,8 @@ RUN uv sync --frozen --no-dev
 
 FROM python:3.13-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin desk && install -d -o desk -g desk -m 0700 /data/files /data/checkpoints
+# Nothing is installed at run time. pip also brings its own old copies of other packages.
+RUN rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-*.dist-info /usr/local/bin/pip*
 COPY --from=deps /opt/venv /opt/venv
 WORKDIR /app/backend
 COPY backend/desk ./desk
