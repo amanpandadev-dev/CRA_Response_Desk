@@ -58,7 +58,7 @@ Before real use:
 
 - 5 packages with LGPL or MPL licences need a signature (`scripts/check-licences.py`). `scripts/check.sh` fails until then, on purpose.
 - A lawyer must confirm the deadlines and the content of the reports.
-- Never run: Docker, a real AI model, live GitHub, Safari and Firefox.
+- Never run: a real AI model, live GitHub tickets, Safari and Firefox. The containers were first built, started and scanned after this round, on GitHub. Nobody has worked through a case in them yet.
 
 Minor, left as they are:
 
