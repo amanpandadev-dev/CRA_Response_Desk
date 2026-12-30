@@ -48,8 +48,22 @@ time. They cannot act on an approver's comment and they are not a language model
 
 `DESK_AI_PROVIDER=anthropic` with `ANTHROPIC_API_KEY` uses Claude (`claude-opus-5-6`). Case facts and source texts then leave your
 server; customer names and contacts do not. This model needs 30-day data retention at the provider, so check that with your
-data-protection officer first. **This path has been tested against a stub only, never against the real service.** Run
-`DESK_EVAL_PROVIDER=anthropic uv run pytest -s tests/test_evals.py` in `backend/` before relying on it. That costs money.
+data-protection officer first.
+
+Three more providers work the same way. Set these in `.env`, then run `docker compose up --detach`:
+
+| `DESK_AI_PROVIDER` | Key | Also needed |
+|---|---|---|
+| `openai` | `OPENAI_API_KEY` | `DESK_AI_MODEL`, `DESK_AI_PRICE_INPUT`, `DESK_AI_PRICE_OUTPUT` |
+| `azure` | `AZURE_OPENAI_API_KEY` | `AZURE_OPENAI_ENDPOINT`, the deployment name as `DESK_AI_MODEL`, and both prices |
+| `nvidia` | `NVIDIA_API_KEY` | Nothing. The default is Nemotron 3.5 Super |
+
+- **`nvidia` is for fictional data only.** It is NVIDIA's free trial service. Its [terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) allow neither production use nor confidential or personal data, and NVIDIA may use what is sent to improve its products. The Desk refuses to start with it unless `DESK_DEMO_MODE=true`.
+- **Prices** are US dollars per million tokens. The daily cost cap cannot work without them, so the Desk does not start until they are set.
+- **OpenAI and Azure** are called with `store=false`. Check their retention rules and your contract all the same.
+
+**Only `nvidia` has been tried against the real service, and Nemotron did not pass** ([results](docs/testing/nemotron-evaluation.md)). The other three have been tested against a stub only. Before relying on one, set the same variables in your
+shell and run `DESK_EVAL_PROVIDER=NAME uv run pytest -s tests/test_evals.py` in `backend/`. Except for `nvidia`, that costs money.
 
 ## Check it
 
@@ -61,13 +75,25 @@ The licence check fails until a named person signs `licence-exceptions.json`. Th
 
 People and fresh AI sessions test the running app with `docs/testing/test-plan.md`. `./scripts/test-env.sh 1 up` starts a throwaway copy on http://localhost:8091. The last result is in `docs/testing/test-report-2.md`.
 
+## See the whole workflow
+
+`docs/walkthrough/index.html` is a storyboard with real screens: a fictional manufacturer is onboarded, uploads its data, triages a signal, and reports it. To play the same story into your own demo installation, run this once while the Desk is up:
+
+```bash
+python scripts/walkthrough.py
+```
+
+It adds Nordhaven Controls and its people (`synthetic-data/walkthrough.json`). Sign in with the organisation `nordhaven` and the shared demo password. With a real AI provider it takes some minutes.
+
 ## A real organisation
 
 Set `DESK_DEMO_MODE=false`, serve over HTTPS with `DESK_COOKIE_SECURE=true`, then:
 
 ```bash
-docker compose run --rm migrate python -m desk.cli add-tenant --slug yourname --name "Your GmbH" --email you@example.com --person "Your Name"
+docker compose run --rm migrate python -m desk.cli add-tenant --platform --slug platform --name "Platform team" --email you@example.com --person "Your Name"
 ```
+
+This makes you the product admin. Sign in, open **Companies** and add each company with its first admin. You get a link that lets the admin choose a password. The admin then adds everyone else. You cannot see a company's cases unless its admin lets you in.
 
 Before that, read [what still needs a decision](docs/runbook.md#before-real-use).
 

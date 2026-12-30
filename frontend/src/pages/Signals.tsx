@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { FileInput, Globe, MessageSquare, Plus, RefreshCw, ShieldAlert, Ticket, UserRound } from 'lucide-react'
+import { ClipboardList, FileInput, Globe, MessageSquare, Plus, RefreshCw, ShieldAlert, Ticket, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { get, post } from '../lib/api'
@@ -8,9 +8,9 @@ import { Button, count, Empty, Region, Section, useAct, useAsk, useCan, When } f
 
 interface Signal { id: string; source: string; title: string; body: string; cve: string | null; reporter: string | null; received_at: string; status: 'new' | 'in_case' | 'dismissed'; dismissed_reason: string | null; decided_by_name: string | null; case_id: string | null; case_ref: string | null }
 interface Feeds { runs: { source: string; status: string; items: number; detail: string | null; at: string }[]; advisories: number; exploited: number }
-const FROM: Record<string, string> = { ticket: 'Support ticket', customer: 'Customer message', threat_intel: 'Threat note', analyst: 'Added by an analyst', kev: 'CISA KEV list', euvd: 'ENISA EUVD' }
+const FROM: Record<string, string> = { ticket: 'Support ticket', customer: 'Customer message', threat_intel: 'Threat note', analyst: 'Added by an analyst', kev: 'CISA KEV list', euvd: 'ENISA EUVD', erp: 'Company vulnerability list' }
 
-const ICON = { ticket: Ticket, customer: MessageSquare, threat_intel: ShieldAlert, analyst: UserRound }
+const ICON = { ticket: Ticket, customer: MessageSquare, threat_intel: ShieldAlert, analyst: UserRound, erp: ClipboardList }
 
 export function Signals() {
   const q = useQuery({ queryKey: ['signals'], queryFn: () => get<Signal[]>('/signals'), refetchInterval: 30_000 })
@@ -27,7 +27,7 @@ export function Signals() {
     <>
       {dialog}
       <div className="head">
-        <div><h1>Signals</h1><p>Customer messages, tickets and entries from public feeds that name a part you ship. {can('case.open') ? 'Pick the ones that belong together and open one case.' : 'An analyst decides which of them become a case.'}</p></div>
+        <div><h1>Signals</h1><p>Customer messages, tickets, your own vulnerability list and entries from public feeds that name a part you ship. {can('case.open') ? 'Pick the ones that belong together and open one case.' : 'An analyst decides which of them become a case.'}</p></div>
         {can('case.open') && <div className="row"><Button onClick={add}><Plus className="i" aria-hidden />Add a signal</Button><Button busy={act.busy} onClick={() => act.run(async () => { const r = await post<{ new: number }>('/feeds/scan'); return r }, 'Feeds compared with your parts lists.')}>{!act.busy && <RefreshCw className="i" aria-hidden />}Compare feeds with my products</Button></div>}
       </div>
       <Region q={q} what="signals" empty={<Empty title="No signals yet">Messages and matching feed entries will appear here.</Empty>}>
@@ -67,7 +67,7 @@ function Row({ s, picked, toggle, dismiss }: { s: Signal; picked?: boolean; togg
     <li><div className={toggle ? 'sig' : 'sig flat'}>
       {toggle && <input type="checkbox" id={id} checked={picked} onChange={toggle} />}
       <Icon className="i" aria-hidden />
-      <div className="stack" style={{ gap: 4 }}><h3>{toggle ? <label htmlFor={id}>{s.title}</label> : s.title}</h3><p className="soft">{FROM[s.source] ?? 'Feed'}{s.cve && `, ${s.cve}`}{s.reporter && !['kev', 'euvd'].includes(s.source) && `, from ${s.reporter}`}, {ago(s.received_at)}</p>
+      <div className="stack" style={{ gap: 4 }}><h3>{toggle ? <label htmlFor={id}>{s.title}</label> : s.title}</h3><p className="soft">{FROM[s.source] ?? 'Feed'}{s.cve && `, ${s.cve}`}{s.reporter && !['kev', 'euvd', 'erp'].includes(s.source) && `, from ${s.reporter}`}, {ago(s.received_at)}</p>
         {s.body.length > 240 ? <Fold text={s.body} /> : <p className="quote">{s.body}</p>}
         {s.status !== 'new' && <p className="soft">{s.case_id ? <>In case <Link to={`/cases/${s.case_id}/evidence`}>{s.case_ref}</Link></> : `Dismissed by ${s.decided_by_name}${s.dismissed_reason ? `: ${s.dismissed_reason}` : ''}`}</p>}</div>
       {dismiss && <Button kind="plain" onClick={dismiss}>Dismiss</Button>}

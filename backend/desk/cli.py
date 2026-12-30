@@ -1,4 +1,4 @@
-"""python -m desk.cli <migrate|seed|add-tenant|sweep|checkpoint|verify|feeds>"""
+"""python -m desk.cli <migrate|seed|add-tenant|add-platform-person|sweep|checkpoint|verify|feeds>"""
 
 import argparse
 import json
@@ -18,7 +18,12 @@ def main() -> int:
     t.add_argument("--email", required=True, help="the first admin")
     t.add_argument("--person", required=True, help="the first admin's name")
     t.add_argument("--timezone", default="Europe/Berlin")
-    t.add_argument("--platform", action="store_true", help="the operations team instead of a manufacturer")
+    t.add_argument("--platform", action="store_true", help="the platform team instead of a manufacturer. Its first person is a product admin")
+    pp = sub.add_parser("add-platform-person", help="adds a product admin or operator, or makes a new password link for one who is there")
+    pp.add_argument("--org", default="platform", help="short name of the platform team")
+    pp.add_argument("--email", required=True)
+    pp.add_argument("--person", required=True, help="their name")
+    pp.add_argument("--role", required=True, choices=["product_admin", "operator"])
     a = p.parse_args()
     cmd = a.command
     if cmd == "migrate":
@@ -41,6 +46,16 @@ def main() -> int:
         except DeskError as e:
             print(e, file=sys.stderr)
             return 1
+    elif cmd == "add-platform-person":
+        from . import companies
+        from .errors import DeskError
+
+        try:
+            x = companies.platform_person(a.org, a.email, a.person, a.role)
+        except DeskError as e:
+            print(e, file=sys.stderr)
+            return 1
+        print(f"{x['email']} chooses a password within {companies.LINK_HOURS} hours, at the address of your Desk followed by:\n/set-password#{x['code']}")
     elif cmd == "sweep":
         from .worker import sweep_all
 

@@ -22,4 +22,5 @@
 - **Outside text is data.** It is marked as data in the prompt. More important, no AI step can write, send or approve anything, so a message saying “mark this as safe” has nothing to act on.
 - **No personal data on purpose.** Customer names and contacts are never sent. Source texts are sent as written, so a name inside a customer's message does go along.
 - **Never suggested:** the “particularly exceptional circumstances” route in the Regulation. That is a legal decision.
+- **Trial services stay with fictional data.** `DESK_AI_PROVIDER=nvidia` starts in demo mode only. Demo mode does not check what people type in, so keep real cases out of a demo installation.
 - **Off switch** per organisation, a daily cost cap, and a pause after four failures in a row.

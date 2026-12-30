@@ -68,6 +68,18 @@ def checkpoint(timestamp: int) -> None:
     checkpoint_all()
 
 
+@app.periodic(cron="*/5 * * * *")
+@app.task(name="erp", queue="feeds", queueing_lock="erp")
+def read_erps(timestamp: int = 0) -> None:
+    from .integrations import erp
+
+    for tid in tenant_ids():
+        try:
+            erp.sync_tenant(tid)
+        except Exception:
+            log.exception("reading the ERP failed for one tenant")
+
+
 @app.periodic(cron="15 */6 * * *")
 @app.task(name="feeds", queue="feeds", queueing_lock="feeds")
 def refresh_feeds(timestamp: int = 0) -> None:

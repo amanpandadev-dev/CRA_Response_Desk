@@ -19,6 +19,7 @@ from . import providers
 from .providers import ModelError, Reply
 
 log = logging.getLogger("desk.ai")
+MAX_WAIT = 20  # seconds, however long the provider asks for
 
 
 class AIUnavailable(Exception):
@@ -76,8 +77,9 @@ def _record(call: Call, prompt: str, reply: Reply | None, model: str, outcome: s
         used = reply.model if reply else model
         price = ctx.one("SELECT * FROM model_prices WHERE model=%s AND effective_from <= %s ORDER BY effective_from DESC LIMIT 1", used, clock.now().date())
         tin, tout = (reply.tokens_in, reply.tokens_out) if reply else (0, 0)
-        cost = (Decimal(tin) * price["input_per_mtok"] + Decimal(tout) * price["output_per_mtok"]) / 1_000_000 if price else Decimal(0)
-        if not price and (tin or tout):
+        rates = (price["input_per_mtok"], price["output_per_mtok"]) if price else settings().fallback_price()
+        cost = (Decimal(tin) * rates[0] + Decimal(tout) * rates[1]) / 1_000_000 if rates else Decimal(0)
+        if not rates and (tin or tout):
             guardrail = guardrail | {"price": f"No price is recorded for {used}, so the cost shows as zero."}
         row = ctx.one("""INSERT INTO ai_calls (case_id, step, stage, provider, model, prompt, prompt_hash, response, response_hash, tokens_in, tokens_out,
                            cost_usd, latency_ms, outcome, guardrail, case_version, created_at)
@@ -107,7 +109,8 @@ def ask(call: Call, *, system: str, messages: list[dict], data: dict, schema: ty
             last = (e.outcome, str(e))
             if not e.retry:
                 break
-            time.sleep(0.4 * (attempt + 1))
+            if attempt == 0:
+                time.sleep(min(max(0.4, e.wait), MAX_WAIT))
             continue
         ms = int((time.monotonic() - t0) * 1000)
         _breaker(True)

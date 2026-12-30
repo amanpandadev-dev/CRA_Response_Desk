@@ -8,15 +8,15 @@ from desk import cases, clock, clocks, policy, reports, security
 from desk.api.routes import r as router
 from desk.errors import Conflict, Denied, DeskError
 
-R, A, P, T, U, OP, S = policy.ROLES, "analyst", "approver", "tenant_admin", "auditor", "operator", "support"
+R, A, P, T, U, OP, PA, S = policy.ROLES, "analyst", "approver", "tenant_admin", "auditor", "operator", "product_admin", "support"
 # Written out by hand from the requirements, so a change in policy.py has to be made twice on purpose.
 EXPECTED = {
-    "self.read": {A, P, T, U, OP, S}, "self.update": {A, P, T, U, OP, S}, "case.read": {A, P, T, U, S}, "case.open": {A}, "case.edit": {A}, "case.close": {A}, "case.close_confirm": {P}, "awareness.confirm": {P},
+    "self.read": {A, P, T, U, OP, PA, S}, "self.update": {A, P, T, U, OP, PA, S}, "case.read": {A, P, T, U, S}, "case.open": {A}, "case.edit": {A}, "case.close": {A}, "case.close_confirm": {P}, "awareness.confirm": {P},
     "ai.request": {A}, "report.edit": {A, P}, "report.submit": {A}, "report.decide": {P}, "report.file": {P}, "contradiction.decide": {A}, "ticket.request": {A}, "ticket.decide": {P},
     "learning.read": {A, P, T, U, S}, "learning.decide": {P}, "product.read": {A, P, T, U, S}, "product.write": {T}, "customer.read": {A, P, T}, "ledger.read": {P, T, U, S}, "evidence.export": {P, U},
-    "oversight.read": {A, P, T, U, S}, "tenant.admin": {T}, "ops.read": {OP}, "ops.support": {OP},
+    "oversight.read": {A, P, T, U, S}, "tenant.admin": {T}, "ops.read": {OP}, "ops.support": {OP, PA}, "company.manage": {PA},
 }
-OPEN = {"/api/login", "/api/config"}
+OPEN = {"/api/login", "/api/config", "/api/password/forgot", "/api/password/set"}
 
 
 def action_of(route: APIRoute):
@@ -44,9 +44,12 @@ def test_auditors_and_support_can_change_nothing():
 
 
 @pytest.mark.parametrize("role", [A, P, T, U])
-def test_routes_enforce_the_matrix(desk, role):
+def test_routes_enforce_the_matrix(desk, role, monkeypatch):
     from test_api import client_for
 
+    from desk import live
+
+    monkeypatch.setattr(live, "STREAM_SECONDS", 0)  # live updates would otherwise go on for two minutes
     c = client_for(desk, role)
     zero = "00000000-0000-0000-0000-000000000000"
     for x in router.routes:

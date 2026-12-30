@@ -88,16 +88,31 @@ def sign_in(slug: str, email: str, password: str) -> tuple[str, UUID]:
     return f"{body}.{_mac('session', body)}", tenant_id
 
 
-def read_cookie(cookie: str | None) -> tuple[UUID, str] | None:
-    """Returns (tenant id, session id) when the signature is ours."""
+def _read(purpose: str, text: str | None) -> tuple[UUID, str] | None:
     try:
-        body, mac = (cookie or "").rsplit(".", 1)
+        body, mac = (text or "").rsplit(".", 1)
         tenant, token = body.split(".", 1)
-        if hmac.compare_digest(mac, _mac("session", body)):
+        if hmac.compare_digest(mac.encode(), _mac(purpose, body).encode()):
             return UUID(tenant), hashlib.sha256(token.encode()).hexdigest()
     except ValueError:
         pass
     return None
+
+
+def read_cookie(cookie: str | None) -> tuple[UUID, str] | None:
+    """Returns (tenant id, session id) when the signature is ours."""
+    return _read("session", cookie)
+
+
+def new_code(tenant_id: UUID) -> tuple[str, str]:
+    """A code for choosing a password, and the hash to keep. Its signature has its own purpose, so it is never a session."""
+    token = secrets.token_urlsafe(32)
+    body = f"{tenant_id}.{token}"
+    return f"{body}.{_mac('password', body)}", hashlib.sha256(token.encode()).hexdigest()
+
+
+def read_code(code: str) -> tuple[UUID, str] | None:
+    return _read("password", code)
 
 
 def csrf_for(session_id: str) -> str:

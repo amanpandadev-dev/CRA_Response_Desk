@@ -28,4 +28,4 @@ COPY --from=web /src/dist /app/frontend/dist
 ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DESK_DATA_DIR=/data/files DESK_CHECKPOINT_DIR=/data/checkpoints
 USER 10001
 EXPOSE 8080
-CMD ["python", "-m", "uvicorn", "desk.api.app:app", "--host", "0.0.0.0", "--port", "8080", "--no-server-header"]
+CMD ["python", "-m", "uvicorn", "desk.api.app:app", "--host", "0.0.0.0", "--port", "8080", "--no-server-header", "--timeout-graceful-shutdown", "3"]

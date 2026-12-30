@@ -8,7 +8,7 @@ flowchart LR
   A --> D[(Postgres: forced row-level security)]
   D -->|queue| W[AI worker]
   D -->|every minute| C[Clock worker]
-  W -->|facts and texts, no customers| M[Claude, or offline rules]
+  W -->|facts and texts, no customers| M[Claude, OpenAI, Azure OpenAI or NVIDIA, or offline rules]
   A --> F[(Proof files)]
   C --> K[(Signed checkpoints, separate volume)]
   P[ENISA platform] -.->|a person files by hand| A
@@ -32,6 +32,9 @@ flowchart LR
 - **AI off is a normal state.** Every AI step has a way to do it by hand.
 - **LangGraph runs only the investigator**, the one step that chooses its own lookups. The other steps are single calls.
 
+- **The product admin creates companies but cannot read them.** The role has one permission of its own, `company.manage`. It lists companies and their admins, and reads a company only with a grant from its admin. The database lets the app create a company only from inside the platform organisation.
+- **Nobody sets a password for someone in another organisation.** The product admin makes a link, and the person chooses the password. There is no mail service, so the product admin sees the link and could misuse it. The company is told each time: its ledger records it, and its admins, approvers and auditors get a notice.
+
 ## Different from the requirements
 
 | Requirement | Built | Why |
@@ -45,3 +48,9 @@ flowchart LR
 ## Motion in the web app
 
 `frontend/src/ui/motion.ts` holds all of it. `startMotion` watches the page and plays each entrance once, when a part comes into view. Parts are never hidden by a style, so a failed script cannot hide a deadline. `useScrub` ties the scenes of the page before sign-in (`frontend/src/pages/Story.tsx`) to the scrollbar. Both stop when the operating system asks for reduced motion.
+
+## ERP and live updates
+
+`integrations/erp.py` reads a Supabase project over its REST API and hands the rows to the same code as a manual upload. The company's vulnerability list becomes signals. It never enters `advisories`, which all companies share.
+
+A trigger on the ledger sends a Postgres notification with the company and case id when a change is saved. `live.py` passes it to the open browsers of that company as server-sent events. Case data stays in the Desk's own database. Supabase holds the ERP side only.

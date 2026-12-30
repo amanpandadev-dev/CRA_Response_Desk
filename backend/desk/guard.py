@@ -34,7 +34,7 @@ def _support(facts: dict[str, Any]) -> str:
         out.append(fact_text(key, value))
         if FACTS.get(key, {}).get("type") == "datetime":
             d = datetime.fromisoformat(value)
-            out += [d.strftime(f) for f in ("%Y-%m-%d", "%d %B %Y", "%-d %b %Y", "%B %-d, %Y", "%H:%M")]
+            out += [d.strftime(f) for f in ("%Y-%m-%d", "%d %B %Y", "%-d %b %Y", "%B %-d, %Y", "%H:%M", "%H:%M:%S")]
     return " \n ".join(out).lower()
 
 

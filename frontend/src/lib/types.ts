@@ -2,7 +2,7 @@ export type Stage = 'early_warning' | 'notification' | 'final_report' | 'user_ad
 export type Kind = 'vulnerability' | 'incident' | 'none'
 export interface Spec { label: string; type: 'text' | 'list' | 'countries' | 'datetime' | 'choice'; by: 'rule' | 'person' | 'both'; options?: string[]; help?: string }
 export interface Me {
-  id: string; name: string; email: string; role: string; duties: string[]; permissions: string[]; csrf: string; ai_provider: 'offline' | 'anthropic'; support_expires: string | null; unread: number; now: string
+  id: string; name: string; email: string; role: string; duties: string[]; permissions: string[]; csrf: string; ai_provider: 'offline' | 'anthropic' | 'openai' | 'azure' | 'nvidia'; support_expires: string | null; unread: number; now: string
   tenant: { name: string; slug: string; timezone: string; kind: string; ai_enabled: boolean }
   library: { facts: Record<string, Spec>; countries: Record<string, string>; csirts: Record<string, string>; csirt_note: string; schema_version: string; schema_note: string; rules_version: string; to_verify: string[] | string; counting: string; manual_hours: number; kinds: Record<Kind, string>; categories: Record<string, string> }
 }

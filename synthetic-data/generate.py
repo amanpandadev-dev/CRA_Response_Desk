@@ -39,6 +39,10 @@ SBOMS = {
     ("HV-VIEWER", "1.9"): [("npm", "electron", "25.7.0"), ("npm", "react", "18.3.1"), ("npm", "electron-updater", "6.3.4")],
     ("MG-1", "7.1"): [*BASE, ("golang", "golang.org/x/net", "0.15.0"), ("golang", "github.com/eclipse/paho.mqtt.golang", "1.5.0")],
     ("MG-CLINIC", "5.0"): [*JACKSON, ("maven", "org.springframework:spring-beans", "5.3.17"), ("maven", "org.springframework:spring-webmvc", "5.3.17"), ("maven", "org.apache.tomcat.embed:tomcat-embed-core", "9.0.96")],
+    # Nordhaven, the manufacturer that scripts/walkthrough.py onboards: one affected, one without a version, one not affected.
+    ("PC-300", "3.1"): [*BASE, *JACKSON, ("maven", "org.springframework:spring-beans", "5.3.17"), ("npm", "vue", "3.4.38")],
+    ("SG-20", "1.4"): [*BASE, ("maven", "org.springframework:spring-beans", None), ("golang", "github.com/eclipse/paho.mqtt.golang", "1.5.0")],
+    ("VT-7", "5.2"): [*BASE, ("generic", "ffmpeg", "7.0.2")],
 }
 
 
@@ -61,6 +65,9 @@ ERP = {
                ("H-3", "HV-VIEWER", "1.9", "Fastighet Syd (fictional)", "drift@fastighet-syd.example", "SE", 260, "likely")],
     "meridia": [("M-1", "MG-1", "7.1", "Clinique du Lac (fictional)", "dsi@clinique-du-lac.example", "FR", 75, "confirmed"), ("M-2", "MG-1", "7.1", "Ospedale Riva (fictional)", "it@ospedale-riva.example", "IT", 40, "likely"),
                 ("M-3", "MG-CLINIC", "5.0", "Clinique du Lac (fictional)", "dsi@clinique-du-lac.example", "FR", 12, "confirmed")],
+    "nordhaven": [("N-501", "PC-300", "3.1", "Vandværk Øst (fictional)", "drift@vandvaerk-oest.example", "DK", 420, "confirmed"), ("N-502", "PC-300", "3.1", "Hafenwerke Kiel (fictional)", "technik@hafenwerke-kiel.example", "DE", 260, "confirmed"),
+                  ("N-503", "PC-300", "3.1", "Pompage du Nord (fictional)", "it@pompage-nord.example", "FR", 95, "likely"), ("N-504", "SG-20", "1.4", "Vandværk Øst (fictional)", "drift@vandvaerk-oest.example", "DK", 1300, "confirmed"),
+                  ("N-505", "VT-7", "5.2", "Hafenwerke Kiel (fictional)", "technik@hafenwerke-kiel.example", "DE", 180, "confirmed")],
 }
 
 PASSWORD = "Synthetic-Desk-2026"  # for the fictional accounts below, in demo mode only
@@ -74,6 +81,7 @@ USERS = [
     ("meridia", "luc.morel@meridia.example", "Luc Morel", "analyst", [], "Third company"), ("meridia", "claire.petit@meridia.example", "Claire Petit", "approver", ["representative", "manager"], "Third company"),
     ("meridia", "admin@meridia.example", "Hugo Blanc", "tenant_admin", [], "Third company"),
     ("platform", "ops@platform.example", "Dev Rao", "operator", [], "Platform operations, no case access"),
+    ("platform", "admin@platform.example", "Nadia Roy", "product_admin", [], "Adds companies and their admins, no case access"),
 ]
 
 L4, L4R = ("maven", "org.apache.logging.log4j:log4j-core"), ">= 2.13.0, < 2.15.0"

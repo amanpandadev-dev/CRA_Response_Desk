@@ -1,0 +1,3 @@
+﻿id,product,version,customer,contact,country,units,confidence
+C-1001,YOUR-PRODUCT-CODE,1.0,Example Customer GmbH,it@customer.example,DE,120,confirmed
+C-1002,YOUR-PRODUCT-CODE,,Example Customer SAS,,FR,40,likely

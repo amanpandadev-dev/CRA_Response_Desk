@@ -1,12 +1,12 @@
 # Data model
 
-The schema is `backend/migrations/001_schema.sql`. Every table with tenant data has a `tenant_id`, a policy that compares it with
+The schema is in `backend/migrations`, in order. Every table with tenant data has a `tenant_id`, a policy that compares it with
 the current tenant, and forced row-level security. Foreign keys include the tenant, so a row cannot point into another organisation.
 
 | Group | Tables | Notes |
 |---|---|---|
-| People | `tenants`, `users`, `sessions`, `support_grants` | Passwords are hashed. A support grant lasts 24 hours at most |
-| Products | `products`, `product_versions`, `sboms`, `components`, `installed_base` | The newest parts list counts. Older ones stay |
+| People | `tenants`, `users`, `sessions`, `password_codes`, `support_grants` | Passwords are hashed, and so are the codes of password links. A support grant lasts 24 hours at most |
+| Products | `products`, `product_versions`, `sboms`, `components`, `installed_base` | The newest parts list counts. Older ones stay. `installed_base` holds one record per customer record number, whichever source it came from |
 | Incoming | `advisories` (shared, public), `feed_runs`, `signals`, `documents` | Outside text is stored as it came and shown as plain text |
 | Case | `cases`, `case_links`, `matches`, `findings`, `awareness` | Changing an awareness time needs a second person |
 | Facts | `facts` | A new value replaces the old one in time. Nothing is overwritten. Each has a source |
@@ -15,7 +15,7 @@ the current tenant, and forced row-level security. Foreign keys include the tena
 | AI | `ai_jobs`, `dead_letters`, `ai_calls`, `model_prices`, `ai_breaker` | `ai_calls` holds the whole prompt and answer and only grows |
 | Learning | `corrections` | Kept inside the organisation |
 | Proof | `ledger`, `files` | The ledger only grows. Each entry carries the hash of the one before |
-| Outside | `integrations`, `tickets`, `servicenow_mock`, `notices` | Tokens are encrypted. `servicenow_mock` is a stand-in |
+| Outside | `integrations`, `tickets`, `servicenow_mock`, `notices` | Tokens and the ERP key are encrypted. `servicenow_mock` is a stand-in |
 | Operations | `tenant_health`, `ops_alerts` | Counts only, for the platform team |
 
 ## Report states

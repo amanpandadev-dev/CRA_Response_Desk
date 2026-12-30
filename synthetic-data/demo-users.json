@@ -127,6 +127,14 @@
    "role": "operator",
    "duties": [],
    "note": "Platform operations, no case access"
+  },
+  {
+   "organisation": "platform",
+   "email": "admin@platform.example",
+   "name": "Nadia Roy",
+   "role": "product_admin",
+   "duties": [],
+   "note": "Adds companies and their admins, no case access"
   }
  ]
 }

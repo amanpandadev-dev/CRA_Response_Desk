@@ -7,6 +7,7 @@ Everything here is fictional except `feeds/advisories.json`, which holds real pu
 | `sboms/` | Made-up products with real package names and versions | Ours |
 | `erp/` | Made-up customers and installed units | Ours |
 | `demo-users.json` | Made-up people and the shared demo password | Ours |
+| `walkthrough.json` | A made-up manufacturer and its people, onboarded by `scripts/walkthrough.py` | Ours |
 | `gold/` | Hand-labelled examples for the accuracy tests, labelled by one author | Ours |
 | `feeds/advisories.json`, exploited dates | [CISA KEV](https://github.com/cisagov/kev-data) | CC0-1.0 |
 | `feeds/advisories.json`, titles, descriptions, severity, package ranges | [GitHub Advisory Database](https://github.com/github/advisory-database), descriptions shortened | CC-BY 4.0 |

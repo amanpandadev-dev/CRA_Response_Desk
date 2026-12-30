@@ -3,13 +3,15 @@
 from .errors import Denied
 
 ANALYST, APPROVER, ADMIN, AUDITOR, OPERATOR = "analyst", "approver", "tenant_admin", "auditor", "operator"
-SUPPORT = "support"  # an operator inside a support session that the tenant granted. Read-only.
-ROLES = (ANALYST, APPROVER, ADMIN, AUDITOR, OPERATOR, SUPPORT)
+PRODUCT_ADMIN = "product_admin"  # creates companies and their admins. Sees no case data
+SUPPORT = "support"  # someone from the platform inside a support session that the tenant granted. Read-only.
+ROLES = (ANALYST, APPROVER, ADMIN, AUDITOR, OPERATOR, PRODUCT_ADMIN, SUPPORT)
 
 INSIDE = {ANALYST, APPROVER, ADMIN, AUDITOR}
+EVERYONE = INSIDE | {OPERATOR, PRODUCT_ADMIN, SUPPORT}
 ACTIONS: dict[str, set[str]] = {
-    "self.read": INSIDE | {OPERATOR, SUPPORT},
-    "self.update": INSIDE | {OPERATOR, SUPPORT},
+    "self.read": EVERYONE,
+    "self.update": EVERYONE,
     # cases
     "case.read": INSIDE | {SUPPORT},
     "case.open": {ANALYST},
@@ -41,7 +43,8 @@ ACTIONS: dict[str, set[str]] = {
     "tenant.admin": {ADMIN},
     # platform
     "ops.read": {OPERATOR},
-    "ops.support": {OPERATOR},
+    "ops.support": {OPERATOR, PRODUCT_ADMIN},  # only with a grant from the company
+    "company.manage": {PRODUCT_ADMIN},  # companies, their admins and those admins' password links
 }
 
 

@@ -2,14 +2,12 @@
 uses, at a simulated past time, so the seeded cases have real clocks, approvals and ledger entries."""
 
 import json
-import re
 from datetime import datetime, timedelta
 from uuid import UUID
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import psycopg
 
-from . import cases, clock, clocks, facts, registry, reports, security, storage
+from . import cases, clock, clocks, companies, facts, registry, reports, security, storage
 from .ai import providers
 from .config import settings
 from .db import Ctx, tenant_ids, tenant_tx
@@ -39,24 +37,15 @@ def create_tenant(owner_url: str, *row) -> UUID:
 
 def add_tenant(slug: str, name: str, email: str, person: str, password: str, tz: str, platform: bool) -> str:
     """The first real organisation. Everything after its first admin happens in the app."""
-    slug, email = slug.strip().lower(), email.strip().lower()
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,38}", slug):
-        raise DeskError("Use 2 to 39 small letters, digits or hyphens for the short name.")
-    if "@" not in email:
-        raise DeskError("That is not an email address.")
+    slug, name, email = companies.check(slug, name, email, tz)
     if why := security.password_problem(password):
         raise DeskError(why)
     try:
-        ZoneInfo(tz)
-        tid = create_tenant(settings().owner_database_url, slug, name.strip(), "platform" if platform else "manufacturer", tz, None, None, None, None, None)
-    except (ZoneInfoNotFoundError, ValueError) as e:
-        raise DeskError("That time zone does not exist.") from e
+        tid = create_tenant(settings().owner_database_url, slug, name, "platform" if platform else "manufacturer", tz, None, None, None, None, None)
     except psycopg.errors.UniqueViolation as e:
         raise DeskError("An organisation with this short name already exists.") from e
-    role = "operator" if platform else "tenant_admin"
     with tenant_tx(tid) as ctx:
-        u = ctx.one("INSERT INTO users (email, name, role, password_hash) VALUES (%s,%s,%s,%s) RETURNING id", email, person.strip(), role, security.hash_password(password))
-        ctx.log("user.added", "user", u["id"], email=email, role=role, duties=[])
+        companies.add_person(ctx, email, person, "product_admin" if platform else "tenant_admin", password=password)
     return slug
 
 
