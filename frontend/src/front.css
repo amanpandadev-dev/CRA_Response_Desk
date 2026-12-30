@@ -25,7 +25,11 @@
 @keyframes thread { to { transform: none; } }
 
 /* sign in */
-.front .open { overflow: clip; }
+.front .open { overflow: clip; position: relative; }
+.open .lane2 { position: relative; }
+/* the infinite zoom. ui/zoom.tsx puts it into the space that the form leaves free */
+.zoom { position: absolute; pointer-events: none; }
+.zoomstop { position: absolute; z-index: 1; right: 16px; bottom: 16px; }
 .open .lane2 { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; align-items: center; min-height: calc(100dvh - 87px); padding-block: 32px 48px; }
 .open .in { display: grid; gap: 20px; }
 .open h1 { font-size: clamp(42px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.03em; }

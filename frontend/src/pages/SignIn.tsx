@@ -6,6 +6,7 @@ import { Button, plain } from '../ui/kit'
 import { initials } from '../ui/menu'
 import { useScrub } from '../ui/motion'
 import { useTheme } from '../ui/theme'
+import { Zoom } from '../ui/zoom'
 import { Deadlines, Hours, Promises, Reminders, Sources, Stack, Steps, Strip } from './Story'
 
 interface Person { organisation: string; email: string; name: string; role: string; note: string }
@@ -72,7 +73,7 @@ export function SignIn() {
         <Button kind="main" onClick={() => jump('top', 'org')}>Sign in</Button></div><i className="thread" aria-hidden />
       </header>
       <main>
-        <section className="open" aria-label="Sign in"><div className="lane2">
+        <section className="open" aria-label="Sign in"><Zoom theme={theme} /><div className="lane2">
           <div className="in">
             <h1><span><span>Report on time,</span></span> <span><span>with proof.</span></span></h1>
             <p className="soft">For the 24-hour, 72-hour and final reports under the Cyber Resilience Act.</p>
