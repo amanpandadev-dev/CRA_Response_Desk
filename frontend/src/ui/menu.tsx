@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpenCheck, ChevronsUpDown, CircleCheckBig, Cpu, FolderClock, GraduationCap, type LucideIcon, Package, Radar, Scale, Server, Settings } from 'lucide-react'
+import { BookOpenCheck, Building2, ChevronsUpDown, CircleCheckBig, Cpu, FolderClock, GraduationCap, type LucideIcon, Package, Radar, Scale, Server, Settings } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { get, post } from '../lib/api'
 import { timeZone, zoneName } from '../lib/time'
@@ -17,8 +17,10 @@ const PAGES: Page[] = [
   { to: '/oversight', label: 'Oversight', icon: Scale, group: 'Proof', action: 'oversight.read' },
   { to: '/ledger', label: 'Ledger', icon: BookOpenCheck, group: 'Proof', action: 'ledger.read' },
   { to: '/admin', label: 'Settings', icon: Settings, group: 'Administration', action: 'tenant.admin' },
+  { to: '/companies', label: 'Companies', icon: Building2, group: 'Administration', action: 'company.manage' },
   { to: '/ops', label: 'Platform', icon: Server, group: 'Administration', action: 'ops.read' },
 ]
+const ENGINE: Record<Me['ai_provider'], string> = { offline: 'built-in rules', anthropic: 'Claude', openai: 'OpenAI', azure: 'Azure OpenAI', nvidia: 'NVIDIA’s trial service, which is for fictional data only' }
 export const pagesFor = (me: Me) => PAGES.filter((p) => me.permissions.includes(p.action) && (!p.roles || p.roles.includes(me.role)))
 
 /** How many things wait for this person, per page. */
@@ -53,7 +55,7 @@ export function Menu({ me, home }: { me: Me; home: string }) {
           ))}</div>
       ))}</nav>
       <div className="end">
-        {me.tenant.kind !== 'platform' && <p className="engine"><Cpu className="i" aria-hidden /><span>{!me.tenant.ai_enabled ? 'AI is switched off.' : me.ai_provider === 'offline' ? 'AI steps run on built-in rules, not on a language model.' : 'AI steps run on Claude.'} The Desk never files a report. A named person does.</span></p>}
+        {me.tenant.kind !== 'platform' && <p className="engine"><Cpu className="i" aria-hidden /><span>{!me.tenant.ai_enabled ? 'AI is switched off.' : me.ai_provider === 'offline' ? 'AI steps run on built-in rules, not on a language model.' : `AI steps run on ${ENGINE[me.ai_provider]}.`} The Desk never files a report. A named person does.</span></p>}
         <details className="who">
           <summary><span className="face" aria-hidden>{initials(me.name)}</span><span>{me.name}<small>{plain(me.role)}, {me.tenant.name}</small></span><ChevronsUpDown className="i soft" aria-hidden /></summary>
           <div className="pop">

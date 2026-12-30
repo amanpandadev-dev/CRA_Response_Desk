@@ -5,16 +5,19 @@ import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ApiError, get, post, setCsrf } from './lib/api'
 import { dateTime, setClock } from './lib/time'
 import type { Me } from './lib/types'
+import { useLive } from './lib/live'
 import { Account, Notices } from './pages/Account'
 import { Admin } from './pages/Admin'
 import { Approvals } from './pages/Approvals'
 import { Board } from './pages/Board'
 import { CasePage } from './pages/Case'
+import { Companies } from './pages/Companies'
 import { Learning } from './pages/Learning'
 import { Ledger } from './pages/Ledger'
 import { Ops } from './pages/Ops'
 import { Oversight } from './pages/Oversight'
 import { Products } from './pages/Products'
+import { SetPassword } from './pages/SetPassword'
 import { SignIn } from './pages/SignIn'
 import { Signals } from './pages/Signals'
 import { Button, Empty, Failed, Loading, MeContext, useAct } from './ui/kit'
@@ -24,6 +27,10 @@ import { useTheme } from './ui/theme'
 import { Help } from './ui/tour'
 
 export function App() {
+  return window.location.pathname === '/set-password' ? <SetPassword /> : <Desk />
+}
+
+function Desk() {
   const q = useQuery({
     queryKey: ['me'], refetchInterval: (x) => (x.state.error ? false : 30_000),
     // Asking again while signed out would take the sign-in form, and what is typed in it, off the page.
@@ -44,7 +51,7 @@ export function App() {
 const MOD = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl'
 
 function Shell({ me }: { me: Me }) {
-  const pages = pagesFor(me), { pathname, hash } = useLocation(), [theme, flip] = useTheme()
+  const pages = pagesFor(me), { pathname, hash } = useLocation(), [theme, flip] = useTheme(), live = useLive()
   const [open, setOpen] = useState<'find' | 'help' | 'menu' | null>(null), close = () => setOpen(null)
   const main = useRef<HTMLElement>(null), last = useRef(pathname)
   const home = pages[0]?.to ?? '/account'
@@ -82,6 +89,7 @@ function Shell({ me }: { me: Me }) {
             <Button kind="plain" className="icon burger" aria-label="Menu" onClick={() => setOpen('menu')}><Burger className="i" aria-hidden /></Button>
             <Button className="find" onClick={() => setOpen('find')} aria-keyshortcuts="Meta+K Control+K"><Search className="i" aria-hidden /><span>Find<span className="long"> a case, a page or an action</span></span><kbd>{MOD} K</kbd></Button>
             <div className="end">
+              <span className={live ? 'live on' : 'live'} title={live ? 'What others do appears here at once.' : 'Trying to connect. Until then, pages refresh every half minute.'}><i aria-hidden />{live ? 'Live' : 'Connecting'}</span>
               <Button kind="plain" className="icon" aria-label="How it works" title="How it works" onClick={() => setOpen('help')}><CircleHelp className="i" aria-hidden /></Button>
               <Button kind="plain" className="icon" aria-label={theme === 'paper' ? 'Use the dark theme' : 'Use the light theme'} title={theme === 'paper' ? 'Dark theme' : 'Light theme'} onClick={flip}>{theme === 'paper' ? <Moon className="i" aria-hidden /> : <Sun className="i" aria-hidden />}</Button>
               <Link className="button bell" to="/notices" aria-label={me.unread ? `Notices, ${me.unread} unread` : 'Notices'} title="Notices"><Bell className="i" aria-hidden />{me.unread > 0 && <span className="n" aria-hidden>{me.unread > 99 ? '99' : me.unread}</span>}</Link>
@@ -98,6 +106,7 @@ function Shell({ me }: { me: Me }) {
               <Route path="/oversight" element={<Oversight />} />
               <Route path="/ledger" element={<Ledger />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/companies" element={<Companies />} />
               <Route path="/ops" element={<Ops />} />
               <Route path="/notices" element={<Notices />} />
               <Route path="/account" element={<Account />} />
@@ -125,7 +134,7 @@ function SupportStrip({ me }: { me: Me }) {
   return (
     <div className="strip"><div className="wrap">
       <span>You are reading {me.tenant.name} as platform support until {dateTime(me.support_expires!)}. You cannot change anything, and this visit is on their ledger.</span>
-      <Button busy={act.busy} onClick={() => act.run(async () => { await post('/ops/support/leave'); window.location.assign('/ops') })}>Leave</Button>
+      <Button busy={act.busy} onClick={() => act.run(async () => { await post('/ops/support/leave'); window.location.assign('/') })}>Leave</Button>
     </div></div>
   )
 }

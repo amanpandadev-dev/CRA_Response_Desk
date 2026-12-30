@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRA Response Desk walkthrough</title>
+<meta name="claude:search" content="A complete storyboard of the CRA Response Desk, a tool for reporting exploited vulnerabilities under the EU Cyber Resilience Act. A fictional manufacturer is onboarded, uploads its data, triages a signal, investigates, reports in three stages and proves it, with a real screen for each scene. A second one connects its ERP and works with live updates. Also covers roles and access, data to provide and vulnerability intake. Navy and paper look with drawn characters.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f2,#080808);--ink:light-dark(#141416,#f2f2f2);--mute:light-dark(#58585d,#a9a9af);--rule:light-dark(#b4b4ba,#45454b);--card:light-dark(#fff,#161618);--navy:#0a2359;--wait:#e8e486;--cool:light-dark(#0a5692,#7dbcf0);--ok:light-dark(#0f6470,#4bb5b3);--bad:light-dark(#b3261e,#f58d82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.1;letter-spacing:-.015em}
+h3{font-size:21px;line-height:1.25}
+p{max-width:68ch}
+code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:28px}
+.navy{background:var(--navy);color:#fff;--mute:#c5d6ee;--rule:#6483ad}
+.mute{color:var(--mute)}.small{font-size:14px}
+.hero{padding-bottom:0}
+nav{display:flex;gap:22px;overflow-x:auto;padding-bottom:4px}nav a{flex:none;padding:10px 0}
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.cast figure{display:grid;justify-items:center;text-align:center;align-content:end}
+.cast figcaption{order:-1;padding:0 6px 10px;font-size:14px;line-height:1.35}.cast b{display:block;font:400 19px/1.2 "Source Serif 4",Georgia,serif}
+.cast svg{width:100%;max-width:210px;display:block}
+.desk{background:var(--wait);color:#38360a;margin:0 calc(-1*max(5vw,16px));padding:14px max(5vw,16px)}
+.desk .t{max-width:1240px;margin:auto;display:grid;grid-template-columns:24fr 48fr 28fr;gap:4px;font-size:14px;line-height:1.35}
+.t div{border-top:10px solid #38360a;padding-top:8px}.t div:nth-child(2){border-color:#8a8537}.t div:nth-child(3){border-top-style:dotted}
+.t b{display:block;font-size:16px}
+.role{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;border-top:1px dashed var(--rule);padding-top:24px}
+.who svg{width:120px;display:block;background:var(--navy);margin-bottom:12px}
+.who p{font-size:14px;margin-top:4px}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.f{display:grid;grid-template-rows:auto 1fr;gap:10px}
+.shot{background:var(--card);border:1px solid var(--ink);padding:14px;min-height:148px;display:grid;gap:7px;align-content:start;font-size:14px;line-height:1.4}
+.shot b{font:400 17px/1.25 "Source Serif 4",Georgia,serif}
+.shot u{text-decoration:none;border-top:1px dashed var(--rule);padding-top:6px}
+.shot i{font-style:normal;justify-self:start;padding:4px 10px;background:var(--ink);color:var(--bg);align-self:end}
+.shot i.w{background:var(--wait);color:#38360a}
+.f p{font-size:15px;line-height:1.45}
+.acc{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:15px;line-height:1.45}
+.acc b{display:block}.acc .y b{color:var(--ok)}.acc .n b{color:var(--bad)}
+pre{margin:0;overflow-x:auto;border:1px dashed var(--rule);padding:16px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px dashed var(--rule)}th{font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.flow>div{background:var(--card);padding:18px;display:grid;gap:10px;align-content:start;font-size:15px;line-height:1.45}
+.flow .last{background:var(--wait);color:#38360a}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;border:1px solid var(--ink);padding:20px}
+.match strong{font:400 clamp(20px,2.6vw,28px)/1.2 "Source Serif 4",Georgia,serif;display:block;overflow-wrap:anywhere}
+.match .eq{background:var(--ok);color:var(--bg);padding:8px 14px}
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;list-style:none}.gaps li{border-top:1px solid;padding-top:12px;font-size:15px}.gaps b{display:block;font:400 20px/1.25 "Source Serif 4",Georgia,serif;margin-bottom:6px}
+@media(max-width:900px){.role{grid-template-columns:minmax(0,1fr)}.who{display:grid;grid-template-columns:90px 1fr;gap:0 16px;align-items:center}.who svg{width:90px;margin:0}.acc{grid-column:1}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.gaps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cast{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}.cast figure{grid-column:span 2}.cast figure:nth-child(4){grid-column:2/span 2}.frames,.flow,.acc,.match{grid-template-columns:minmax(0,1fr)}.match .eq{justify-self:start}.shot{min-height:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px dashed var(--rule)}.stack td{display:grid;grid-template-columns:7em 1fr;gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}
+.scene{display:grid;grid-template-rows:auto 1fr;gap:16px}
+.scene button{display:block;width:100%;padding:0;border:1px solid var(--ink);background:#f2f2f2;cursor:zoom-in;aspect-ratio:8/5;overflow:hidden}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.scene img.fit{object-fit:contain;object-position:center}
+.scene pre{aspect-ratio:8/5;white-space:pre-wrap;overflow:auto;background:#141416;color:#f2f2f2;border:0}
+.say{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-content:start}.say svg{width:64px;background:var(--navy);display:block}
+.navy .say svg{background:var(--cool)}.navy .scene button{border-color:#fff}
+.say p{font-size:15px;line-height:1.5}.say .by{font-size:14px;color:var(--mute);margin-bottom:6px}
+.tint{background:light-dark(#e0eaf3,#0e2238)}
+.lead{display:grid;gap:10px}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.files>div{display:grid;gap:12px;align-content:start}.files pre{font-size:13px}.files p{font-size:15px}
+dialog{border:0;padding:0;max-width:min(96vw,1040px);max-height:94vh;background:#f2f2f2;color:#141416;overflow:auto}dialog::backdrop{background:rgb(8 8 8/75%)}
+dialog img{display:block;max-width:none;width:max(100%,680px)}dialog form{position:sticky;top:0;left:0;background:#f2f2f2;padding:8px;display:flex;gap:12px;align-items:center;justify-content:space-between}dialog form button{min-height:44px;padding:0 18px;border:1px solid #141416;background:#141416;color:#fff;font:inherit}
+@media(max-width:760px){.scenes,.files{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band navy hero"><div class="in">
+<h1>One exploited vulnerability, five people, 24 hours</h1>
+<p>The Desk helps a manufacturer report actively exploited vulnerabilities under Article 14 of the EU Cyber Resilience Act. Rules and AI prepare the work. People decide, and a named person files the report. This storyboard follows one fictional manufacturer, Nordhaven Controls, from its first day to a closed case. A second one, Brevaria Motion, connects its ERP and shows how changes reach everyone at once.</p>
+<nav aria-label="Sections"><a href="#onboard">Storyboard</a><a href="#erp">ERP and live updates</a><a href="#how">How triage works</a><a href="#roles">Roles</a><a href="#data">Data to provide</a><a href="#connect">Connect your systems</a><a href="#intake">Vulnerability intake</a><a href="#gaps">Not ready yet</a></nav>
+<div class="cast" id="cast"></div>
+<div class="desk"><div class="t"><div><b>24 hours</b>Early warning, counted from awareness</div><div><b>72 hours</b>Notification, also counted from awareness</div><div><b>14 days</b>Final report, after a fix is available</div></div></div>
+</div></header>
+
+<div id="story"></div>
+
+<section class="band tint" id="how"><div class="in">
+<div class="lead"><h2>How triage works: five questions, each answered by a person</h2><p>Rules do the exact comparisons. The AI only suggests. The analyst decides, and each decision is kept with name and time.</p></div>
+<table class="stack"><thead><tr><th>Question</th><th>What the Desk does</th><th>What the analyst does</th><th>Nordhaven</th></tr></thead><tbody id="howrows"></tbody></table>
+<p>The reporting clocks start at the moment the company became aware, which the analyst records. They do not start when a signal arrives.</p>
+</div></section>
+
+<section class="band" id="roles"><div class="in">
+<h2>What each role sees, does and hands on</h2>
+<p class="mute">A short view of each person's part. Everyone sees only their own company.</p>
+<div id="rolelist" style="display:grid;gap:40px"></div>
+</div></section>
+
+
+<section class="band" id="data"><div class="in">
+<h2>The parts list matters most: no parts list, no match</h2>
+<table class="stack"><thead><tr><th>Data</th><th>What it contains</th><th>How it gets in</th><th>Why it is needed</th></tr></thead><tbody id="datarows"></tbody></table>
+<div class="files"><div><h3>One part in a parts list file</h3><pre>{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [{
+    "type": "library",
+    "name": "spring-beans",
+    "version": "5.3.17",
+    "purl": "pkg:maven/org.springframework/spring-beans@5.3.17"
+  }]
+}</pre><p>Your build tools can export this file. Name and version are what the match needs. The <code>purl</code> makes it exact.</p></div>
+<div><h3>One customer record, each field a column in the CSV file</h3><pre>{
+  "id": "N-501",
+  "product": "PC-300",
+  "version": "3.1",
+  "customer": "Vandværk Øst",
+  "contact": "drift@vandvaerk-oest.example",
+  "country": "DK",
+  "units": 420,
+  "confidence": "confirmed"
+}</pre><p>The product code must match one you added. A line with an unknown product, no country or no unit count is refused and listed.</p></div></div>
+<p class="mute">Customer names and contacts are never sent to the AI on purpose, and auditors and platform support cannot see them. Text inside a customer's own message is sent as written, so remove names there first.</p>
+</div></section>
+
+<section class="band" id="connect"><div class="in">
+<div class="lead"><h2>How a manufacturer's data gets in, today and later</h2><p>Today people upload it, type it, or connect an ERP on Supabase. The last column is our proposal, and none of it is built yet.</p></div>
+<table class="stack"><thead><tr><th>Data</th><th>Today</th><th>Limits today</th><th>Proposed connection, not built</th></tr></thead><tbody id="conrows"></tbody></table>
+<div class="lead"><h3>The order we suggest</h3><p>First a key for the build system, so each release brings its own parts list. Then tickets and reports, which people can still paste in by hand.</p></div>
+</div></section>
+
+<section class="band" id="intake" style="background:light-dark(#e0eaf3,#0e2238)"><div class="in">
+<h2>Vulnerability lists come in by themselves, every six hours</h2>
+<p>The Desk looks only for vulnerabilities that are known to be exploited, because those start the reporting duty. It never opens a case on its own.</p>
+<div class="flow">
+<div><h3>Fetch the lists</h3><span><b>CISA KEV</b> and <b>ENISA EUVD</b> say which vulnerabilities are being exploited.</span></div>
+<div><h3>Add package details</h3><span>The <b>GitHub Advisory Database</b> gives package names, affected versions and the fix. Up to 25 lookups in each run.</span></div>
+<div><h3>Compare with your parts</h3><span>Exact package name and version range. A match becomes a signal, once only. Close names are ranked later, inside a case.</span></div>
+<div class="last"><h3>A person decides</h3><span>The analyst opens a case, or dismisses the signal and gives a reason.</span></div>
+</div>
+<div class="match"><div><span class="small">From the advisory</span><strong>spring-beans, 5.3.0 up to but not including 5.3.18</strong></div><span class="eq">In range</span><div><span class="small">From the PC-300 3.1 parts list</span><strong>spring-beans 5.3.17</strong></div></div>
+<p>If a list is unreachable, the Desk keeps using its saved copy. The analyst can also press scan, or type in signals from tickets, customers and threat reports.</p>
+<p><b>Your own vulnerability list comes in through the <a href="#erp">ERP connection</a>.</b> A scanner export cannot be uploaded as a file yet. NVD and OSV are not connected.</p>
+</div></section>
+
+<section class="band navy" id="gaps"><div class="in">
+<h2>Settle these before a real manufacturer uses it</h2>
+<ul class="gaps">
+<li><b>Customer and unit data</b>A CSV upload works. The connection to an ERP on Supabase works with a stand-in, and still needs a test with a real project. Other ERP systems are not connected yet.</li>
+<li><b>Automatic connections</b>Tickets and reports come in by hand, and so do parts lists without a connected ERP. The Desk fetches from the ERP. No system can send data to the Desk by itself yet.</li>
+<li><b>AI provider</b>The NVIDIA free service is for fictional data only. In our test Nemotron found at most 1 of 6 attacks. Use the offline rules until another model passes.</li>
+<li><b>Sign-in</b>There is no single sign-on or second factor yet.</li>
+<li><b>Legal check</b>A lawyer must confirm deadlines, trigger wording and the list of national contact teams (CSIRTs).</li>
+<li><b>Report fields</b>Compare them with the real form on the ENISA platform. The Desk does not send reports there.</li>
+<li><b>Night alerts</b>Reminders appear only inside the app. Decide on email or a pager.</li>
+</ul>
+</div></section>
+
+<dialog id="big"><form method="dialog"><span id="bigt"></span><button>Close</button></form><img id="bigi" alt=""></dialog>
+<script>
+{
+const man=(coat,hair,prop,skin='#e2b594')=>`<svg viewBox="0 0 160 170" aria-hidden="true"><path d="M14 170c0-46 24-66 66-66s66 20 66 66z" fill="${coat}"/><path d="M80 104c42 0 66 20 66 66H98z" fill="#000" opacity=".16"/><path d="M66 88h28v20q-14 14-28 0z" fill="${skin}"/><path d="M66 94q14 12 28 0v7q-14 11-28 0z" fill="#000" opacity=".15"/><ellipse cx="80" cy="66" rx="25" ry="30" fill="${skin}"/>${hair}<circle cx="71" cy="67" r="2.4" fill="#141416"/><circle cx="90" cy="67" r="2.4" fill="#141416"/><path d="M73 80q8 6 15 0" fill="none" stroke="#141416" stroke-width="2" stroke-linecap="round"/>${prop}</svg>`;
+const H={long:'<path d="M50 104q-6-72 30-72t30 72q-10-6-8-42-22-2-34-14-4 10-10 14 2 36-8 42z" fill="#3b2519"/>',short:'<path d="M53 64q-4-32 27-32t28 32q-6-14-14-17-20 4-32-1-7 6-9 18z" fill="#1c1a1c"/>',bun:'<circle cx="80" cy="28" r="12" fill="#b9b3ab"/><path d="M54 66q-4-34 26-34t26 34q-8-18-26-19-18 1-26 19z" fill="#b9b3ab"/>',bob:'<path d="M50 88q-6-56 30-56t30 56h-9q4-26-6-38-20 2-30-2-8 12-6 40z" fill="#7a2f1c"/>',crop:'<path d="M54 60q-1-28 26-28t26 28q-10-14-26-13-16-1-26 13z" fill="#7b5a34"/>'};
+const P={box:'<path d="M46 132h68v38H46z" fill="#d9a866"/><path d="M46 132h68v9H46z" fill="#b9874a"/><path d="M74 132h12v16H74z" fill="#f4e3bd"/>',lens:'<path d="M98 148l16 20" stroke="#141416" stroke-width="8" stroke-linecap="round"/><circle cx="86" cy="136" r="18" fill="#cfe8f7" stroke="#141416" stroke-width="5"/><path d="M76 134q3-9 11-9" fill="none" stroke="#fff" stroke-width="3"/>',paper:'<path d="M50 122h60v48H50z" fill="#fff"/><path d="M58 133h36M58 142h42" stroke="#8a8a92" stroke-width="3"/><path d="M62 156l9 8 20-18" fill="none" stroke="#219dad" stroke-width="6"/>',send:'<path d="M46 128h68v42H46z" fill="#fff"/><path d="M46 128l34 25 34-25" fill="none" stroke="#0a5692" stroke-width="4"/><circle cx="108" cy="128" r="11" fill="#b3261e"/>',book:'<path d="M42 128q20-8 38 2v40H42zM118 128q-20-8-38 2v40h38z" fill="#fff"/><path d="M80 130v40M50 140h22M50 149h22M88 140h22M88 149h22" stroke="#85858a" stroke-width="3"/>',server:'<path d="M50 126h60v44H50z" fill="#3a3a3e"/><path d="M56 133h48v12H56zM56 151h48v12H56z" fill="#141416"/><circle cx="97" cy="139" r="3" fill="#7fd6d4"/><circle cx="97" cy="157" r="3" fill="#e8e486"/>'};
+const R=[
+{n:'Company admin',p:'Freja Holst',s:man('#219dad',H.crop,P.box),c:'Loads products and people',
+ f:[['Products','PC-300 · version 3.1','10 parts loaded','Upload parts list','Adds products and versions, then uploads a parts list for each version.'],
+    ['Settings','Mikkel Dahl · Analyst','Sofie Krag · Approver, representative','Add person','Gives each person a role and duties. Cannot change their own access.'],
+    ['Settings','AI steps: on','Daily cost limit','Save','Switches AI on or off, limits its daily cost, sets up the ticket link and lets support in.']],
+ y:'Products, people, company settings, AI limits, customer records, the ledger. Reads cases.',x:'Open or change a case, approve or file a report.'},
+{n:'Analyst',p:'Mikkel Dahl',s:man('#e8e486',H.long,P.lens),c:'Investigates and drafts',
+ f:[['Signals','CVE-2022-22965: Spring','Found by: CISA KEV','Open case','Sees that a product contains an exploited part. Opens a case or dismisses it with a reason.'],
+    ['Evidence','spring-beans 5.3.17 in PC-300 3.1','Finding quotes its sources','Confirm match','Confirms affected products, checks the AI finding, classifies the case and records when the company became aware.'],
+    ['Early warning','Facts filled in by rules','Wording drafted by AI','Send for approval','Corrects the draft and hands it to an approver.']],
+ y:'Signals, cases, evidence, drafts, customer records, AI steps, requests for engineering tickets.',x:'Approve or file a report, change products or people, open the ledger.'},
+{n:'Approver',p:'Anders Bech',s:man('#b9cbe6',H.bob,P.paper),c:'Checks and approves',
+ f:[['Approvals','Early warning, PC-300','Deadline shown in hours','Waits for you','Opens the report with its facts, sources and remaining time.'],
+    ['Report','The exact text to be filed','Checker comments beside it','Approve','Approves or sends it back. The Desk refuses if this person prepared the report.'],
+    ['Approvals','Ticket to engineering','Changed awareness time','Release','Also confirms changed awareness times, early closing, tickets and learned rules.']],
+ y:'Cases, report wording, approvals, customer records, the ledger, evidence export.',x:'Open cases, change facts, manage products or people.'},
+{n:'Named representative',p:'Sofie Krag, an approver with an extra duty',s:man('#f0a58d',H.bun,P.send,'#c98f6b'),c:'Files with ENISA by hand',
+ f:[['Report','Approved copy','Locked, ready to file','Copy the text','Takes the approved text to the ENISA platform.'],
+    ['ENISA platform','Outside the Desk','Person signs in and submits','Submitted by hand','Files the report. The Desk never sends anything itself.'],
+    ['Record filing','Receipt number and time','Proof file attached','Record filing','Saves the receipt. The next deadline continues.']],
+ y:'Everything an approver has, plus recording a filing.',x:'File a report without approval or a receipt, or out of order.'},
+{n:'Auditor',p:'Ida Lund',s:man('#cdbfe0',H.short,P.book,'#8d5a3c'),c:'Proves what happened',
+ f:[['Cases','Each decision and its reason','Read only','No edit buttons','Follows a case from signal to receipt.'],
+    ['Ledger','Every action, in order','Each entry linked to the last','Verify','Checks that no entry was changed or removed.'],
+    ['Evidence','Reports, sources, receipts','One package for a case','Export','Exports the proof for an authority or an internal review.']],
+ y:'Cases, products, AI oversight, the ledger, evidence export.',x:'Change anything, or see customer names and contacts.'},
+{n:'Platform operator',p:'Dev Rao, works for the platform',s:man('#5e7ea9',H.short,P.server),c:'Keeps the service running',
+ f:[['Platform','Company health, alerts','Feeds and job queue','All companies','Sees whether the service works, without any case content.'],
+    ['Support access','Asked for by the operator','Granted by the company admin','1 to 24 hours','Needs a time-limited grant from the company before looking inside.'],
+    ['Support session','Read only','Written to the company ledger','Leave','Helps, then leaves. The admin can end access at any time.']],
+ y:'Service health, alerts, feeds and queues. With a grant: read-only cases, products and ledger.',x:'See cases without a grant, change them, or see customer names and contacts.'},
+{n:'Product admin',p:'Nadia Roy, works for the platform',s:man('#a9d3c2',H.long,P.paper,'#a8734f'),c:'Adds companies and their admins',
+ f:[['Companies','Name, short name, time zone','First admin','Add company','Creates a separate space for the company and names its first admin.'],
+    ['Password link','Works once, for 72 hours','The admin chooses the password','Copy the link','Helps an admin who is new or forgot the password. Never sets a password for them.'],
+    ['Company ledger','Each link and new admin','Admins, approvers, auditors','They get a notice','Every step inside a company is visible to that company.']],
+ y:'Names of companies and of their admins. With a grant: read-only cases, products and ledger.',x:'See cases, products or employees without a grant, or add employees.'}];
+cast.innerHTML=R.slice(0,5).map(r=>`<figure><figcaption><b>${r.n}</b>${r.c}</figcaption>${r.s}</figure>`).join('');
+rolelist.innerHTML=R.map(r=>`<article class="role"><div class="who">${r.s}<div><h3>${r.n}</h3><p class="mute">${r.p}</p></div></div><div class="frames">${r.f.map(f=>`<div class="f"><div class="shot"><b>${f[0]}</b><u>${f[1]}</u><u>${f[2]}</u><i${/Waits|only|by hand|No edit|All comp|hours/.test(f[3])?' class="w"':''}>${f[3]}</i></div><p>${f[4]}</p></div>`).join('')}</div><div class="acc"><div class="y"><b>Has access to</b>${r.y}</div><div class="n"><b>Cannot</b>${r.x}</div></div></article>`).join('');
+const who={freja:R[0],mikkel:R[1],anders:R[2],sofie:R[3],ida:R[4],dev:R[5],nadia:R[6],elena:R[0],marco:R[1],giulia:R[3]},nm={elena:'Elena Conti, company admin of Brevaria',marco:'Marco Riva, analyst of Brevaria',giulia:'Giulia Ferri, approver of Brevaria',freja:'Freja Holst, company admin',mikkel:'Mikkel Dahl, analyst',anders:'Anders Bech, approver',sofie:'Sofie Krag, named representative',ida:'Ida Lund, auditor',dev:'Dev Rao, platform team',nadia:'Nadia Roy, product admin'};
+const S=[
+['onboard','Onboarding: Nordhaven gets its own space','Nordhaven makes pump controllers in Aarhus, Denmark. There is no self-service sign-up, so the product admin starts.','',[
+ ['nadia','Create the company','Nadia adds Nordhaven and names Freja as its first admin. The Desk makes a separate space for the company and shows a link once. Nadia sends it to Freja.','company'],
+ ['freja','Choose a password','The link works once, for 72 hours. Freja chooses the password. If Freja forgets it later, Nadia makes a new link, and Nordhaven gets a notice.','password'],
+ ['freja','Fill in the company profile','Freja signs in and opens Settings. Every field starts as “Missing”. The main establishment decides which national team (CSIRT) receives the reports.','profile'],
+ ['freja','Add the people','Mikkel analyses. Anders approves. Sofie is the named representative who files. Karen is the manager who is called when a deadline gets close. Ida audits.','people'],
+ ['freja','Add each product','A code, a name and a category for each product, then every version that customers use.','product']]],
+['upload','Uploading the data','Freja does this once for each product version, and again for every new release.','tint',[
+ ['freja','Upload the parts list','Freja chooses the parts list file that the firmware build exported. The newest upload counts, and older ones are kept.','sbom'],
+ ['freja','Check what was read','The Desk lists every part it found. The PC-300 has 10 parts, including spring-beans 5.3.17.','parts'],
+ ['freja','Load customers and units','“Read from the ERP” fills in who has which product. For Nordhaven this reads a sample file. A company can also upload a CSV file, and sees what would change before saving, or connect its ERP.','units'],
+ ['mikkel','Type in what people report','Tickets, customer messages and threat reports are pasted in as signals. The exact words matter, because they can be quoted as evidence.','signal']]],
+['triage','Triage: which signals matter?','Three signals arrive. The Desk found one by itself. Mikkel typed in the other two.','',[
+ ['mikkel','Read the signals','A known exploited flaw in Spring matches a Nordhaven part. A customer reports an unknown admin login. Another finds a display too dark.','signals'],
+ ['mikkel','Dismiss one, open a case for two','The display question is dismissed with a reason. The flaw and the login belong together, so they become one case. The steps on the left show what comes next.','case'],
+ ['mikkel','See which products may be affected','The PC-300 is an exact match by rule. The SG-20 contains the same part, but its parts list gives no version, so the Desk asks a person.','matches'],
+ ['mikkel','Confirm one, reject the other','The firmware team’s build record shows that the SG-20 already has the fixed version. Mikkel rejects it, and the reason stays with the case.','decided']]],
+['investigate','Investigation: was a customer attacked?','A part on a public list shows only that it is exploited somewhere. The case needs evidence about Nordhaven’s own product.','navy',[
+ ['mikkel','Check the AI finding','The investigator reads the case and quotes the customer word for word: an unknown admin login at 03:20. It suggests “likely exploited”. Mikkel accepts it, or changes it and says why.','finding'],
+ ['mikkel','Classify it and start the clock','Mikkel confirms that it must be reported, records when Nordhaven became aware, and confirms Denmark’s CSIRT. The 24-hour and 72-hour deadlines start counting from awareness.','clock']]],
+['report','Early warning, within 24 hours','One person prepares, a second approves, and the named representative files.','',[
+ ['mikkel','Prepare the report','Rules fill in the facts. The AI drafts the title and summary from those facts only. Mikkel corrects the wording and sends it for approval.','draft'],
+ ['anders','Read and approve','Anders sees the exact text, its checks and the time left. The approval locks that text. If anything changes later, it has to be approved again.','approve'],
+ ['sofie','File it on the ENISA platform','Sofie copies each field into the platform. The Desk has no connection to it and never files by itself.','packet'],
+ ['sofie','Record the receipt','Sofie enters the receipt number and time, and adds the proof file. The early warning now counts as filed in time.','filed']]],
+['follow','72-hour notification, fix and final report','Each report starts from the same facts, so nobody types them twice.','tint',[
+ ['anders','Release a ticket to engineering','Mikkel asks for a fix. Anders releases the ticket, because nothing leaves the Desk without a second person. The ticket system is simulated in the demo.','ticket'],
+ ['mikkel','Complete the facts','775 units in Germany, Denmark and France are affected. Mikkel adds what was done so far and what users can do.','facts'],
+ ['sofie','File the 72-hour notification','It follows the same path as the early warning: prepare, approve, file, record the receipt.','notification'],
+ ['mikkel','Tell the customers','When the corrected firmware is out, an approved text is ready to send. The Desk lists the affected customers. Nordhaven sends it through its own channel.','advice'],
+ ['sofie','File the final report','It is due 14 days after the fix is available. It states the severity, the fix and what users should do.','final'],
+ ['mikkel','Close the case','All three reports are filed, so Mikkel can close it. Closing with a report missing needs a second person.','closed']]],
+['prove','Proof: show what happened, and when','Months later, an authority or a customer may ask.','',[
+ ['ida','Download the evidence','One file holds the facts, reports, approvals, receipts and AI calls of the case.','proof'],
+ ['ida','Verify the ledger','Every action is listed with person and time. Each entry is linked to the one before it, so a later change shows.','ledger'],
+ ['dev','Watch the service','Dev sees counts for each company, and no case content. To look inside, the platform team needs a time-limited grant from Freja.','ops']]],
+['erp','A second company: data from the ERP, and changes that everyone sees at once','Brevaria Motion makes drives and operator panels in Bologna, Italy. It connects its ERP instead of uploading files.','navy',[
+ ['elena','Sign in','Each company has its own organisation name. Beside the form, sheets rush past in an endless zoom. A button pauses it, and it stays still for people who switched off motion.','signin'],
+ ['elena','Connect the ERP','Elena enters the address of the Supabase project and its secret key, once. The Desk reads every five minutes, or at once with “Read now”. It never writes to the ERP.','erp'],
+ ['elena','Everything fills in','Three products with their parts lists, and six customer records with their units, arrive in one step. A record that is removed in the ERP is removed here too.','erpproducts'],
+ ['marco','The vulnerability list arrives','Brevaria’s own list comes with it. Each open entry becomes a signal, next to those from the public lists. Marco decides which of them become a case.','erplist'],
+ ['giulia','Approve in one browser','Marco has prepared the early warning for Log4Shell in the DR-40. Giulia reads the exact text and approves it.','liveapprove'],
+ ['marco','See it in another, at once','Marco’s open page changes by itself, about half a second later in our test. The same holds for every action, and only for people of the same company. Text that Marco is typing stays.','liveafter']]]];
+const FIT=['company','password','product','sbom','signal','ticket'];
+story.innerHTML=S.map(([id,h,l,c,f])=>`<section class="band ${c}" id="${id}"><div class="in"><div class="lead"><h2>${h}</h2><p>${l}</p></div><div class="scenes">${f.map(([w,t,x,i])=>`<article class="scene">${i?`<button type="button" data-i="${i}" aria-label="Enlarge the screen: ${t}"><img src="shots/${i}.webp" alt="Screen of the Desk for: ${t}"${FIT.includes(i)?' class="fit"':''}></button>`:''}<div class="say">${who[w].s}<div><h3>${t}</h3><p class="by">${nm[w]}</p><p>${x}</p></div></div></article>`).join('')}</div>${id==='prove'?'<p class="mute">These are real screens from one run in a test copy on 29 and 30 December 2026, with the offline rules as AI. The run took a few minutes, so its times are closer together than in a real case. The company, people and customers are fictional. The vulnerability, CVE-2022-22965, is real.</p>':id==='erp'?'<p class="mute">These are real screens from a test copy on 30 December 2026. The ERP is a stand-in on the same machine that answers through the same interface as Supabase. A real Supabase project has not been tested yet. Brevaria, its people and its customers are fictional. The vulnerability, CVE-2021-44228, is real.</p>':''}</div></section>`).join('');
+story.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;bigi.src=`shots/${b.dataset.i}.webp`;bigi.alt=b.firstChild.alt;bigt.textContent=b.closest('.scene').querySelector('h3').textContent;big.showModal()});
+big.addEventListener('click',e=>{if(e.target===big)big.close()});
+if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+const D=[['Company profile','Legal name, address, contact email, main EU country, time zone','Typed in under Settings','Fills the reports and suggests which national team (CSIRT) receives them'],
+['People','Name, email, role, duties','Typed in under Settings','Decides who may do what and who gets reminders'],
+['Products','Code, name, category, versions','Typed in under Products','Says what the company is responsible for'],
+['Parts lists (SBOM)','Every software part with name and version. CycloneDX or SPDX, JSON, up to 20 MB and 50,000 parts','One file for each product version, uploaded under Products, or read from an ERP on Supabase','Finds which products contain a vulnerable part'],
+['Customers and units','Record number, product, version, customer, contact, country, units','CSV file uploaded under Products, or read from an ERP on Supabase','Shows which countries and how many units are affected'],
+['Case evidence','Tickets, customer reports, threat notes, logs as text','Entered as signals or added to a case','Shows whether there was an attack']];
+const L=['Data','What it contains','How it gets in','Why it is needed'];
+const rows=(D,L)=>D.map(d=>`<tr>${d.map((c,i)=>`<td data-l="${L[i]}"><span>${i?c:`<b>${c}</b>`}</span></td>`).join('')}</tr>`).join('');
+datarows.innerHTML=rows(D,L);
+howrows.innerHTML=rows([
+['Does this signal matter?','Creates a signal when an exploited vulnerability fits a part. Reports from people are typed in.','Opens a case, adds the signal to one, or dismisses it with a reason.','Two of three signals become one case.'],
+['Which products contain the part?','Compares package name and version range with every parts list. The AI ranks parts with a similar name or no version.','Confirms or rejects each match. Can add a product by hand.','PC-300 confirmed. SG-20 rejected.'],
+['Was a customer attacked?','The AI reads the case and quotes its sources. A quote that is not in the source is refused.','Accepts the finding, or changes it and says why.','An unknown admin login at 03:20: likely exploited.'],
+['Must it be reported?','Suggests a type: exploited vulnerability, severe incident, or neither.','Chooses the type. Going against the suggestion needs a reason.','Exploited vulnerability, in scope.'],
+['When did we become aware?','Calculates the 24-hour and 72-hour deadlines from the time entered.','Records the time and how the company learned of it. A later change needs an approver.','The clocks start.']],['Question','What the Desk does','What the analyst does','Nordhaven']);
+conrows.innerHTML=rows([
+['Parts lists (SBOM)','The company admin uploads one file for each product version, under Products. A connected ERP brings them by itself.','CycloneDX or SPDX, JSON, up to 20 MB. Without the ERP, someone has to remember each release.','The build system sends the file with every release, using a key that can do nothing else.'],
+['Analyst and threat reports','The analyst pastes the text as a signal, or adds it to a case as a source.','Text only, up to 20,000 characters. A PDF cannot be attached as evidence.','Upload a PDF or text file. A shared mailbox turns each message into a signal.'],
+['Support tickets and customer reports','Pasted in as signals, one at a time.','Nothing is read from a ticket system. The GitHub link only sends tickets out.','The ticket system sends tickets marked “security” to the Desk.'],
+['Customers and units','The company admin uploads a CSV file, or connects an ERP on Supabase that the Desk reads every five minutes.','A CSV file may have up to 5 MB and 50,000 records. Other ERP systems are not connected.','Connections to the ERP systems that customers really use.'],
+['Your own vulnerability list','A connected ERP brings the open entries every five minutes. Others are entered one at a time, as signals.','No import of a scanner export file. A later change in the ERP does not change the signal.','Upload the export. The Desk keeps only what fits your parts.']],['Data','Today','Limits today','Proposed, not built']);
+}
+</script>
+</body></html>

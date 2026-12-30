@@ -12,6 +12,9 @@ reports and the price valid on that day (`model_prices`). Oversight shows it per
 **There is no measured cost per case yet.** The Desk has only run with offline rules, which use no tokens. After the first real
 evaluation, put the measured tokens per step here, then set the daily cap from them. The cap is $25 per organisation until then, which is a guess.
 
+**Other models** are not in `model_prices`. Their cost comes from `DESK_AI_PRICE_INPUT` and `DESK_AI_PRICE_OUTPUT`. There is one pair for all
+steps, so with several models enter the price of the dearest. NVIDIA's trial service is free and counts as zero.
+
 ## The most a case can use
 
 | Step | Limit | Calls |

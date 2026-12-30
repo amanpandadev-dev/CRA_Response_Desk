@@ -6,6 +6,7 @@ import { Button, plain } from '../ui/kit'
 import { initials } from '../ui/menu'
 import { useScrub } from '../ui/motion'
 import { useTheme } from '../ui/theme'
+import { Zoom } from '../ui/zoom'
 import { Deadlines, Hours, Promises, Reminders, Sources, Stack, Steps, Strip } from './Story'
 
 interface Person { organisation: string; email: string; name: string; role: string; note: string }
@@ -50,6 +51,16 @@ export function SignIn() {
       setBusy(false)
     }
   }
+  const [asked, setAsked] = useState('')
+  async function forgot() {
+    if (!org.trim() || !email.trim()) return setAsked('Fill in the organisation and your email first.')
+    try {
+      await post('/password/forgot', { organisation: org.trim(), email: email.trim() })
+      setAsked('If this account exists, its administrator now sees that you need a new password. They contact you with a link.')
+    } catch (x) {
+      setAsked((x as Error).message)
+    }
+  }
   const here = useHere()
   const demo = config.data?.demo ? config.data.accounts : []
   const choose = (a: Person) => { setOrg(a.organisation); setEmail(a.email); setError(''); setAs(a); jump('top', 'pw') }
@@ -62,7 +73,7 @@ export function SignIn() {
         <Button kind="main" onClick={() => jump('top', 'org')}>Sign in</Button></div><i className="thread" aria-hidden />
       </header>
       <main>
-        <section className="open" aria-label="Sign in"><div className="lane2">
+        <section className="open" aria-label="Sign in"><Zoom theme={theme} /><div className="lane2">
           <div className="in">
             <h1><span><span>Report on time,</span></span> <span><span>with proof.</span></span></h1>
             <p className="soft">For the 24-hour, 72-hour and final reports under the Cyber Resilience Act.</p>
@@ -72,7 +83,8 @@ export function SignIn() {
               <div className="field"><label htmlFor="pw">Password</label><input id="pw" type="password" required autoComplete="current-password" aria-describedby={as ? 'as' : undefined} value={password} onChange={(e) => setPassword(e.target.value)} />
                 {as && <p className="hint" id="as">Filled in for {as.name}. The shared password is in synthetic-data/demo-users.json.</p>}</div>
               {error && <p className="error" role="alert">{error}</p>}
-              <Button kind="main" type="submit" busy={busy}>Sign in</Button>
+              <Button kind="main" type="submit" busy={busy}>Sign in</Button> <Button kind="plain" onClick={forgot}>Forgot your password?</Button>
+              {asked && <p className="hint" role="status">{asked}</p>}
             </form>
             <p className="soft">{demo.length > 0 ? <>No account? <Jump to="try">Try it as a fictional person</Jump>.</> : 'No account? Your administrator can create one.'}</p>
           </div>

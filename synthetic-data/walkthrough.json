@@ -1,0 +1,26 @@
+{
+ "note": "The fictional manufacturer that scripts/walkthrough.py onboards. The accounts use the shared demo password in demo-users.json.",
+ "slug": "nordhaven",
+ "name": "Nordhaven Controls",
+ "timezone": "Europe/Copenhagen",
+ "profile": {
+  "legal_name": "Nordhaven Controls A/S",
+  "address": "Havnegade 18, 8000 Aarhus C, Denmark",
+  "contact_email": "psirt@nordhaven.example",
+  "main_establishment": "DK",
+  "establishment_basis": "Decisions on product cybersecurity are taken in Aarhus, Denmark."
+ },
+ "admin": {"email": "freja.holst@nordhaven.example", "name": "Freja Holst"},
+ "people": [
+  {"email": "mikkel.dahl@nordhaven.example", "name": "Mikkel Dahl", "role": "analyst", "duties": []},
+  {"email": "sofie.krag@nordhaven.example", "name": "Sofie Krag", "role": "approver", "duties": ["representative"]},
+  {"email": "anders.bech@nordhaven.example", "name": "Anders Bech", "role": "approver", "duties": ["backup_approver"]},
+  {"email": "karen.juhl@nordhaven.example", "name": "Karen Juhl", "role": "approver", "duties": ["manager"]},
+  {"email": "ida.lund@nordhaven.example", "name": "Ida Lund", "role": "auditor", "duties": []}
+ ],
+ "products": [
+  {"code": "PC-300", "name": "Pump controller PC-300", "version": "3.1", "sbom": "PC-300-3.1.cdx.json"},
+  {"code": "SG-20", "name": "Sensor gateway SG-20", "version": "1.4", "sbom": "SG-20-1.4.cdx.json"},
+  {"code": "VT-7", "name": "Valve terminal VT-7", "version": "5.2", "sbom": "VT-7-5.2.cdx.json"}
+ ]
+}

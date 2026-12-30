@@ -218,6 +218,11 @@ def test_guard(text, bad):
     assert got == bad
 
 
+@pytest.mark.parametrize("text,bad", [("Aware at 09:00 UTC", []), ("Aware at 09:00:00 UTC", []), ("Aware at 2026-12-01T09:00:00Z", []), ("Aware at 09:00:30", ["09:00:30"]), ("Aware at 10:00:00", ["10:00:00"])])
+def test_guard_knows_a_time_with_and_without_seconds(text, bad):
+    assert guard.unsupported(text, {"aware_at": "2026-12-01T09:00:00Z"}) == bad
+
+
 # ------------------------------------------------- the real provider, against a stubbed HTTP layer
 def claude(handler):
     return AnthropicProvider(anthropic.Anthropic(api_key="test-only", max_retries=0, http_client=httpx2.Client(transport=httpx2.MockTransport(handler))))

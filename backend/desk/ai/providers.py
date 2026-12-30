@@ -1,4 +1,5 @@
-"""One interface, two providers. 'offline' is a rule-based stand-in that needs no account; it is not a language model."""
+"""One interface, five providers. 'offline' is a rule-based stand-in that needs no account; it is not a language model.
+OpenAI, Azure OpenAI and NVIDIA are in compatible.py."""
 
 import json
 from dataclasses import dataclass, field
@@ -24,9 +25,9 @@ class Reply:
 
 
 class ModelError(Exception):
-    def __init__(self, outcome: str, message: str, retry: bool):
+    def __init__(self, outcome: str, message: str, retry: bool, wait: float = 0):
         super().__init__(message)
-        self.outcome, self.retry = outcome, retry
+        self.outcome, self.retry, self.wait = outcome, retry, wait  # wait: seconds the provider asks for before the next try
 
 
 class Provider(Protocol):
@@ -93,10 +94,16 @@ def use(provider: Provider | None) -> None:
     _override = provider
 
 
+def make(name: str) -> Provider:
+    from .compatible import AzureProvider, NvidiaProvider, OpenAIProvider
+
+    return {"offline": OfflineProvider, "anthropic": AnthropicProvider, "openai": OpenAIProvider, "azure": AzureProvider, "nvidia": NvidiaProvider}[name]()
+
+
 def current() -> Provider:
     global _cached
     if _override:
         return _override
     if _cached is None:
-        _cached = AnthropicProvider() if settings().ai_provider == "anthropic" else OfflineProvider()
+        _cached = make(settings().ai_provider)
     return _cached

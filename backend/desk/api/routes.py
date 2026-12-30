@@ -2,18 +2,21 @@ from datetime import date, datetime, timedelta
 from typing import Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, File, Form, Query, Request, Response, UploadFile
+from fastapi import APIRouter, BackgroundTasks, File, Form, Query, Request, Response, UploadFile
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .. import (
     cases,
     clock,
     clocks,
+    companies,
     evidence,
     facts,
     learning,
     ledger,
     library,
+    live,
     oversight,
     policy,
     registry,
@@ -24,7 +27,7 @@ from .. import (
 from ..config import settings
 from ..db import Ctx, visiting
 from ..errors import DeskError, NotFound
-from ..integrations import tickets
+from ..integrations import erp, tickets
 from .deps import COOKIE, TooMany, need, same_site
 
 r = APIRouter(prefix="/api")
@@ -54,6 +57,37 @@ def login(body: Login, request: Request, response: Response) -> dict:
     return {"ok": True}
 
 
+class Forgot(In):
+    organisation: str = Field(max_length=80)
+    email: str = Field(max_length=200)
+
+
+@r.post("/password/forgot")
+def forgot_password(body: Forgot, request: Request, later: BackgroundTasks) -> dict:
+    _few(request, "forgot", 5)
+    later.add_task(companies.forgot, body.organisation, body.email)
+    return {"ok": True}  # the same for every account, also for one that does not exist
+
+
+class NewPassword(In):
+    code: str = Field(max_length=300)
+    password: str = Field(max_length=200)
+
+
+@r.post("/password/set")
+def set_password(body: NewPassword, request: Request) -> dict:
+    _few(request, "set", 20)
+    return companies.use_link(body.code, body.password)
+
+
+def _few(request: Request, what: str, limit: int) -> None:
+    from .app import LIMITER
+
+    same_site(request)
+    if not LIMITER.ok(f"{what}:{request.client.host if request.client else '?'}", limit):
+        raise TooMany("Too many tries. Wait a minute, then try again.")
+
+
 @r.get("/config")
 def config() -> dict:
     """What the sign-in page may know. Demo accounts are listed only in demo mode, and never with a password."""
@@ -72,6 +106,12 @@ def logout(request: Request, response: Response, ctx: Ctx = need("self.update", 
     ctx.log("auth.logout", "user", ctx.actor_id)
     response.delete_cookie(COOKIE, path="/")
     return {"ok": True}
+
+
+@r.get("/live")
+def live_updates(request: Request, ctx: Ctx = need("self.read")) -> StreamingResponse:
+    """Says that something changed, never what. The transaction is over before the stream starts."""
+    return StreamingResponse(live.stream(request.state.tenant), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"})
 
 
 @r.get("/me")
@@ -554,15 +594,24 @@ def upload_sbom(vid: UUID, file: UploadFile = File(), ctx: Ctx = need("product.w
     return {k: s[k] for k in ("id", "format", "spec_version", "component_count", "skipped", "without_version")}
 
 
+@r.post("/installed-base/upload")
+def upload_installed(file: UploadFile = File(), whole: bool = Form(False), check: bool = Form(True), ctx: Ctx = need("product.write")) -> dict:
+    from ..unitfile import MAX_BYTES
+
+    return registry.upload_installed(ctx, file.file.read(MAX_BYTES + 1), whole, check)
+
+
 @r.post("/installed-base/sync")
 def sync_installed(ctx: Ctx = need("product.write")) -> dict:
-    """The simulated ERP connector. A real one hands over the same rows."""
+    """Reads the connected ERP. A demo company without a connection has a sample file instead."""
     import json
 
+    if ctx.one("SELECT 1 FROM integrations WHERE kind='supabase' AND enabled"):
+        return erp.sync(ctx)
     slug = ctx.get("The organisation", "SELECT slug FROM tenants WHERE id=%s", ctx.tenant_id)["slug"]
     path = settings().synthetic_dir / "erp" / f"{slug}.json"
     if not path.exists():
-        raise DeskError("No ERP feed is set up for this organisation.")
+        raise DeskError("No ERP is connected. Set it up under Settings.")
     return registry.import_installed(ctx, "erp-simulated", json.loads(path.read_text())["rows"])
 
 
@@ -594,7 +643,7 @@ def oversee(ctx: Ctx = need("oversight.read")) -> dict:
 @r.get("/admin")
 def admin(ctx: Ctx = need("tenant.admin")) -> dict:
     return {"tenant": ctx.get("The organisation", "SELECT name, slug, legal_name, address, contact_email, main_establishment, establishment_basis, timezone, ai_enabled, daily_cost_cap::float AS daily_cost_cap FROM tenants WHERE id=%s", ctx.tenant_id),
-            "users": ctx.all("SELECT id, email, name, role, duties, disabled, locked_until FROM users ORDER BY disabled, role, name"),
+            "users": ctx.all("SELECT id, email, name, role, duties, disabled, locked_until, awaiting_password, reset_asked_at FROM users ORDER BY disabled, role, name"),
             "integrations": ctx.all("SELECT kind, config, enabled, token_encrypted IS NOT NULL AS has_token, updated_at FROM integrations ORDER BY kind"),
             "grants": ctx.all("SELECT g.*, u.name AS granted_by_name FROM support_grants g JOIN users u ON u.id=g.granted_by ORDER BY g.created_at DESC LIMIT 50")}
 
@@ -632,7 +681,7 @@ class User(In):
     name: str = Field(min_length=2, max_length=100)
     role: str
     duties: list[str] = []
-    password: str = Field(max_length=200)
+    password: str | None = Field(None, max_length=200)  # without one, the answer holds a link
 
 
 DUTIES = {"representative": "approver", "backup_approver": "approver", "manager": "approver", "backup_analyst": "analyst"}
@@ -648,13 +697,15 @@ def check_role(role: str, duties: list[str]) -> None:
 @r.post("/admin/users")
 def add_user(body: User, ctx: Ctx = need("tenant.admin")) -> dict:
     check_role(body.role, body.duties)
-    if why := security.password_problem(body.password):
-        raise DeskError(why)
-    u = ctx.one("INSERT INTO users (email, name, role, duties, password_hash) VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id", body.email.lower(), body.name, body.role, body.duties, security.hash_password(body.password))
-    if not u:
-        raise DeskError("Someone with this email already exists.")
-    ctx.log("user.added", "user", u["id"], email=body.email.lower(), role=body.role, duties=body.duties)
-    return {"id": u["id"]}
+    uid = companies.add_person(ctx, body.email.lower(), body.name, body.role, body.duties, body.password)
+    return {"id": uid} | (companies.link(ctx, uid) if body.password is None else {})
+
+
+@r.post("/admin/users/{uid}/password-link")
+def user_password_link(uid: UUID, ctx: Ctx = need("tenant.admin")) -> dict:
+    if uid == ctx.actor_id:
+        raise DeskError("Change your own password under Account.")
+    return companies.link(ctx, uid)
 
 
 class UserChange(In):
@@ -678,17 +729,17 @@ def change_user(uid: UUID, body: UserChange, ctx: Ctx = need("tenant.admin")) ->
 class Integration(In):
     enabled: bool
     repo: str = ""
-    token: str | None = Field(None, max_length=300)
+    url: str = Field("", max_length=200)
+    token: str | None = Field(None, max_length=2000)
 
 
 @r.put("/admin/integrations/{kind}")
 def set_integration(kind: str, body: Integration, ctx: Ctx = need("tenant.admin")) -> dict:
+    if kind == "supabase":
+        erp.configure(ctx, body.enabled, body.url, body.token)
+        return {"ok": True}
     tickets.configure(ctx, kind, body.enabled, {"repo": body.repo}, body.token or None)
     return {"ok": True}
-
-
-def _tenants(ctx: Ctx, kind: str) -> list[UUID]:
-    return [x["id"] for x in ctx.all("SELECT all_tenant_ids(%s) AS id", kind)]
 
 
 class Grant(In):
@@ -701,9 +752,9 @@ class Grant(In):
 def grant(body: Grant, ctx: Ctx = need("tenant.admin")) -> dict:
     now, email = clock.now(), body.operator_email.strip().lower()
     known = False
-    for tid in _tenants(ctx, "platform"):
+    for tid in companies.tenants(ctx, "platform"):
         with visiting(ctx, tid) as t:
-            known = known or bool(t.one("SELECT 1 FROM users WHERE lower(email)=%s AND role='operator' AND NOT disabled", email))
+            known = known or bool(t.one("SELECT 1 FROM users WHERE lower(email)=%s AND role IN ('operator','product_admin') AND NOT disabled", email))
     if not known:
         raise DeskError("Nobody on the platform team uses this email. Check it with them.")
     g = ctx.one("INSERT INTO support_grants (operator_email, reason, granted_by, created_at, expires_at) VALUES (%s,%s,%s,%s,%s) RETURNING id", email, body.reason, ctx.actor_id, now, now + timedelta(hours=body.hours))
@@ -719,13 +770,45 @@ def revoke(gid: UUID, ctx: Ctx = need("tenant.admin")) -> dict:
     return {"ok": True}
 
 
+# ---------------------------------------------------------------- companies, for the product admin
+@r.get("/companies")
+def list_companies(request: Request, ctx: Ctx = need("company.manage", home=True)) -> list[dict]:
+    return companies.overview(ctx, request.state.session["email"])
+
+
+class Admin(In):
+    person: str = Field(min_length=2, max_length=100)
+    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=200)
+
+
+class Company(Admin):
+    name: str = Field(min_length=2, max_length=100)
+    slug: str = Field(max_length=40)
+    timezone: str = Field("Europe/Berlin", max_length=60)
+
+
+@r.post("/companies")
+def create_company(body: Company, ctx: Ctx = need("company.manage", home=True)) -> dict:
+    return companies.create(ctx, body.slug, body.name, body.timezone, body.person, body.email)
+
+
+@r.post("/companies/{company}/admins")
+def add_company_admin(company: UUID, body: Admin, ctx: Ctx = need("company.manage", home=True)) -> dict:
+    return companies.add_admin(ctx, company, body.person, body.email)
+
+
+@r.post("/companies/{company}/admins/{uid}/password-link")
+def company_admin_link(company: UUID, uid: UUID, ctx: Ctx = need("company.manage", home=True)) -> dict:
+    return companies.admin_link(ctx, company, uid)
+
+
 # ---------------------------------------------------------------- platform operations
 @r.get("/ops")
 def ops(request: Request, ctx: Ctx = need("ops.read", home=True)) -> dict:
     from .app import METRICS
 
     grants = []
-    for tid in _tenants(ctx, "manufacturer"):
+    for tid in companies.tenants(ctx, "manufacturer"):
         with visiting(ctx, tid) as t:
             name = t.get("The organisation", "SELECT name FROM tenants WHERE id=%s", tid)["name"]
             grants += [g | {"tenant": tid, "tenant_name": name} for g in t.all("SELECT id, reason, expires_at FROM support_grants WHERE operator_email=%s AND revoked_at IS NULL AND expires_at > %s", request.state.session["email"], clock.now())]

@@ -30,7 +30,65 @@ In Docker, put `docker compose run --rm clock-worker` in front. In development, 
 | `python -m desk.cli checkpoint` | Writes a signed checkpoint now. Runs by itself at 02:00 UTC |
 | `python -m desk.cli sweep` | Runs reminders and sends lost jobs again. Runs by itself every minute |
 | `python -m desk.cli feeds` | Refreshes public feeds. Runs by itself every six hours. Needs internet access, so use `ai-worker` |
-| `python -m desk.cli add-tenant …` | New organisation with its first admin. Use the `migrate` service |
+| `python -m desk.cli add-tenant …` | New organisation with its first admin. Use the `migrate` service. With `--platform` it is the platform team, and the person is a product admin |
+| `python -m desk.cli add-platform-person --email … --person … --role product_admin` | Adds a product admin or an `operator`, or makes a new password link for one who is already there. `--org` is the short name of the platform team, `platform` by default |
+
+## Companies and passwords
+
+The product admin adds companies and their first admins on the **Companies** page. Company admins add everyone else under **Settings**.
+
+| Who forgot the password | Who makes the link |
+|---|---|
+| An employee | An admin of their company, under Settings |
+| A company admin | The product admin, under Companies, or another admin of the same company |
+| A product admin or operator | Someone with server access, with `add-platform-person` |
+
+“Forgot your password?” on the sign-in page only tells these people that someone asked. Check by phone that the request is real, then send the link. It works once, for 72 hours. The old password works until then.
+
+## Customers and units
+
+A company admin uploads them on the **Products** page as a CSV file, up to 5 MB and 50,000 records. The page offers an example file.
+
+| Column | Needed | Notes |
+|---|---|---|
+| `id` | Yes | Your own record number. The same id updates the same record, whichever source it came from |
+| `product` | Yes | The product code under Products |
+| `customer`, `country`, `units` | Yes | Country as two letters, such as `DE`. Units as a whole number |
+| `version` | No | If it is not under Products, the units count as “unknown version” |
+| `contact`, `confidence` | No | Confidence is `confirmed`, `likely` or `unknown`. Empty means `likely` |
+
+The Desk first shows what would change, and saves only after that. Lines with mistakes are listed and left out. “Every customer” also removes the records that are not in the file. A line with a mistake never removes a record. Commas, semicolons and tabs all work, and so do the text formats Excel writes.
+
+## Connect an ERP
+
+The Desk reads a manufacturer's ERP from four tables in a Supabase project: products, versions with their parts lists, customers with their units, and the company's own vulnerability list. It reads every five minutes, and at once with **Read now** under Settings. It never writes there.
+
+**A real project**
+1. Run `supabase/01-tables.sql` in the project's SQL editor, and fill the tables. `supabase/02-demo-data.sql` holds the demo data.
+2. As the company admin, open Settings, ERP connection, and enter the project address and its secret key. The publishable key reads nothing, because the tables hold customer names and have row-level security without a policy.
+
+The secret key can read and change the whole project. Use a project that holds only these tables.
+
+**The local mock** is the same four tables behind PostgREST, the API server that Supabase uses. In `.env`, set `COMPOSE_PROFILES=erp`, `DESK_ERP_MOCK_URL=http://erp-api:3000` and `ERP_MOCK_SECRET` (a random value of at least 32 characters). Then:
+
+```bash
+docker compose up -d --build
+python scripts/new_company.py
+```
+
+The script creates Brevaria Motion with one person for each role and duty, connects the mock, and leaves an early warning for an approver. To see a new entry arrive, add one to the mock and press **Read now**:
+
+```bash
+docker compose exec erp-db psql -U postgres -d erp -c "INSERT INTO erp_vulnerabilities (id, title, details) VALUES ('VL-10', 'New finding', 'Details')"
+```
+
+- A vulnerability becomes a signal. It never opens a case. Changing or closing an entry in the ERP later does not change the signal.
+- Records that the ERP no longer has are removed, but only those that came from it. A table that is suddenly empty removes nothing.
+- When a read fails, the last good data stays and Settings shows the reason.
+
+## Live updates
+
+Each open page keeps one connection to `/api/live`. When anyone in the company, or the Desk itself, does something that goes on the ledger, every open page of that company asks for fresh data at once. The word “Live” at the top shows that the connection works. Without it, pages refresh every 20 to 30 seconds. A reverse proxy must not buffer `/api/live`.
 
 ## When something breaks
 

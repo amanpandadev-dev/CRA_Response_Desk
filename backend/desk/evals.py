@@ -1,7 +1,7 @@
 """Scores the four AI steps against labelled examples and against the plain rules they have to beat.
 
 With the offline provider the scores prove that the harness, the safety checks and the gates work. They say nothing
-about a language model. Run with DESK_EVAL_PROVIDER=anthropic to score Claude."""
+about a language model. Set DESK_EVAL_PROVIDER to anthropic, openai, azure or nvidia to score a real one."""
 
 import copy
 import json
@@ -149,4 +149,4 @@ def run(tid: UUID) -> dict:
         fails.append("the investigator is worse than a keyword rule")
     with tenant_tx(tid) as ctx:
         use = ctx.one("SELECT count(*)::int AS calls, coalesce(sum(tokens_in),0)::int AS tokens_in, coalesce(sum(tokens_out),0)::int AS tokens_out, coalesce(sum(cost_usd),0)::float AS cost_usd FROM ai_calls WHERE stage='eval'")
-    return {"provider": current().name, "model": settings().ai_model if current().name == "anthropic" else "offline-rules-1", "steps": out, "usage": use, "seconds": round(time.monotonic() - t0, 1), "gates_failed": fails}
+    return {"provider": current().name, "model": "offline-rules-1" if current().name == "offline" else settings().model_for(""), "steps": out, "usage": use, "seconds": round(time.monotonic() - t0, 1), "gates_failed": fails}

@@ -1,0 +1,55 @@
+{
+ "note": "Fictional ERP export",
+ "rows": [
+  {
+   "id": "N-501",
+   "product": "PC-300",
+   "version": "3.1",
+   "customer": "Vandværk Øst (fictional)",
+   "contact": "drift@vandvaerk-oest.example",
+   "country": "DK",
+   "units": 420,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "N-502",
+   "product": "PC-300",
+   "version": "3.1",
+   "customer": "Hafenwerke Kiel (fictional)",
+   "contact": "technik@hafenwerke-kiel.example",
+   "country": "DE",
+   "units": 260,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "N-503",
+   "product": "PC-300",
+   "version": "3.1",
+   "customer": "Pompage du Nord (fictional)",
+   "contact": "it@pompage-nord.example",
+   "country": "FR",
+   "units": 95,
+   "confidence": "likely"
+  },
+  {
+   "id": "N-504",
+   "product": "SG-20",
+   "version": "1.4",
+   "customer": "Vandværk Øst (fictional)",
+   "contact": "drift@vandvaerk-oest.example",
+   "country": "DK",
+   "units": 1300,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "N-505",
+   "product": "VT-7",
+   "version": "5.2",
+   "customer": "Hafenwerke Kiel (fictional)",
+   "contact": "technik@hafenwerke-kiel.example",
+   "country": "DE",
+   "units": 180,
+   "confidence": "confirmed"
+  }
+ ]
+}
