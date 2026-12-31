@@ -37,7 +37,7 @@ export function Messages({ children }: { children: ReactNode }) {
   )
 }
 
-const words = (e: unknown) => (e instanceof ApiError ? e.message : 'Something went wrong. Try again.')
+export const words = (e: unknown) => (e instanceof ApiError ? e.message : 'Something went wrong. Try again.')
 
 /** Runs one change, refreshes what is on screen and reports the outcome in words. */
 export function useAct() {
@@ -119,7 +119,7 @@ export interface Ask {
   send: (v: Record<string, any>) => Promise<unknown>
 }
 export interface AskField {
-  name: string; label: string; type?: 'text' | 'textarea' | 'select' | 'datetime' | 'file' | 'checks' | 'number' | 'password' | 'radio'
+  name: string; label: string; type?: 'text' | 'textarea' | 'select' | 'datetime' | 'file' | 'checks' | 'number' | 'password' | 'radio' | 'date'
   options?: [string, string][]; hint?: ReactNode; initial?: unknown; optional?: boolean; accept?: string
   when?: (v: Record<string, any>) => boolean // shown only then
 }
@@ -151,6 +151,7 @@ export function AskDialog({ ask, close }: { ask: Ask; close: () => void }) {
   const [error, setError] = useState(''), [bad, setBad] = useState<string[]>([]), [busy, setBusy] = useState(false)
   const qc = useQueryClient(), say = useSay()
   useEffect(() => { ref.current?.showModal() }, [])
+  useEffect(() => { if (error) ref.current?.querySelector('[role="alert"]')?.scrollIntoView({ block: 'center' }) }, [error]) // in a long form it is below the part one sees
   async function submit(e: FormEvent) {
     e.preventDefault()
     const missing = asked.filter((f) => !f.optional && (Array.isArray(v[f.name]) ? !v[f.name].length : !v[f.name] && v[f.name] !== 0)).map((f) => f.name)

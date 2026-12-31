@@ -5,7 +5,7 @@ import { type AskField, Button, Empty, plain, Region, Section, useAct, useAsk, u
 import { LinkDialog, type PasswordLink } from '../ui/link'
 
 interface User { id: string; email: string; name: string; role: string; duties: string[]; disabled: boolean; locked_until: string | null; awaiting_password: boolean; reset_asked_at: string | null }
-interface ErpRun { at: string; ok: boolean; message?: string; new?: Record<string, number>; problems?: string[]; problem_count?: number }
+export interface ErpRun { at: string; ok: boolean; message?: string; new?: Record<string, number>; problems?: string[]; problem_count?: number }
 interface AdminView {
   tenant: { name: string; slug: string; legal_name: string | null; address: string | null; contact_email: string | null; main_establishment: string | null; establishment_basis: string | null; timezone: string }
   users: User[]; integrations: { kind: string; config: { repo?: string; url?: string; last?: ErpRun }; enabled: boolean; has_token: boolean }[]; grants: { id: string; operator_email: string; reason: string; granted_by_name: string; expires_at: string; revoked_at: string | null }[]

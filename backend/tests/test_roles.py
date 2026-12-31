@@ -13,7 +13,7 @@ R, A, P, T, U, OP, PA, S = policy.ROLES, "analyst", "approver", "tenant_admin", 
 EXPECTED = {
     "self.read": {A, P, T, U, OP, PA, S}, "self.update": {A, P, T, U, OP, PA, S}, "case.read": {A, P, T, U, S}, "case.open": {A}, "case.edit": {A}, "case.close": {A}, "case.close_confirm": {P}, "awareness.confirm": {P},
     "ai.request": {A}, "report.edit": {A, P}, "report.submit": {A}, "report.decide": {P}, "report.file": {P}, "contradiction.decide": {A}, "ticket.request": {A}, "ticket.decide": {P},
-    "learning.read": {A, P, T, U, S}, "learning.decide": {P}, "product.read": {A, P, T, U, S}, "product.write": {T}, "customer.read": {A, P, T}, "ledger.read": {P, T, U, S}, "evidence.export": {P, U},
+    "learning.read": {A, P, T, U, S}, "learning.decide": {P}, "product.read": {A, P, T, U, S}, "product.write": {T}, "customer.read": {A, P, T}, "data.manage": {T}, "ledger.read": {P, T, U, S}, "evidence.export": {P, U},
     "oversight.read": {A, P, T, U, S}, "tenant.admin": {T}, "ops.read": {OP}, "ops.support": {OP, PA}, "company.manage": {PA},
 }
 OPEN = {"/api/login", "/api/config", "/api/password/forgot", "/api/password/set"}

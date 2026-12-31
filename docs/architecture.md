@@ -51,6 +51,6 @@ flowchart LR
 
 ## ERP and live updates
 
-`integrations/erp.py` reads a Supabase project over its REST API and hands the rows to the same code as a manual upload. The company's vulnerability list becomes signals. It never enters `advisories`, which all companies share.
+`integrations/erp.py` reads a Supabase project over its REST API and hands the rows to the same code as a manual upload. The company's vulnerability list becomes signals. It never enters `advisories`, which all companies share. `intake.py` turns an entry into a signal in the same way for the ERP, a file and the form on the Data page.
 
 A trigger on the ledger sends a Postgres notification with the company and case id when a change is saved. `live.py` passes it to the open browsers of that company as server-sent events. Case data stays in the Desk's own database. Supabase holds the ERP side only.

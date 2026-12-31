@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRA Response Desk walkthrough</title>
-<meta name="claude:search" content="A complete storyboard of the CRA Response Desk, a tool for reporting exploited vulnerabilities under the EU Cyber Resilience Act. A fictional manufacturer is onboarded, uploads its data, triages a signal, investigates, reports in three stages and proves it, with a real screen for each scene. A second one connects its ERP and works with live updates. Also covers roles and access, data to provide and vulnerability intake. Navy and paper look with drawn characters.">
+<meta name="claude:search" content="A complete storyboard of the CRA Response Desk, a tool for reporting exploited vulnerabilities under the EU Cyber Resilience Act. A fictional manufacturer is onboarded, uploads its data, triages a signal, investigates, reports in three stages and proves it, with a real screen for each scene. A second one connects its ERP, works with live updates and adds its own vulnerability list on the Data page. Also covers roles and access, data to provide and vulnerability intake. Navy and paper look with drawn characters.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f2,#080808);--ink:light-dark(#141416,#f2f2f2);--mute:light-dark(#58585d,#a9a9af);--rule:light-dark(#b4b4ba,#45454b);--card:light-dark(#fff,#161618);--navy:#0a2359;--wait:#e8e486;--cool:light-dark(#0a5692,#7dbcf0);--ok:light-dark(#0f6470,#4bb5b3);--bad:light-dark(#b3261e,#f58d82)}
@@ -66,15 +66,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;
 .tint{background:light-dark(#e0eaf3,#0e2238)}
 .lead{display:grid;gap:10px}
 .files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.files>div{display:grid;gap:12px;align-content:start}.files pre{font-size:13px}.files p{font-size:15px}
-dialog{border:0;padding:0;max-width:min(96vw,1040px);max-height:94vh;background:#f2f2f2;color:#141416;overflow:auto}dialog::backdrop{background:rgb(8 8 8/75%)}
+dialog{border:0;padding:0;min-width:min(96vw,700px);max-width:min(96vw,1040px);max-height:94vh;background:#f2f2f2;color:#141416;overflow:auto}dialog::backdrop{background:rgb(8 8 8/75%)}
 dialog img{display:block;max-width:none;width:max(100%,680px)}dialog form{position:sticky;top:0;left:0;background:#f2f2f2;padding:8px;display:flex;gap:12px;align-items:center;justify-content:space-between}dialog form button{min-height:44px;padding:0 18px;border:1px solid #141416;background:#141416;color:#fff;font:inherit}
 @media(max-width:760px){.scenes,.files{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 
 <header class="band navy hero"><div class="in">
 <h1>One exploited vulnerability, five people, 24 hours</h1>
-<p>The Desk helps a manufacturer report actively exploited vulnerabilities under Article 14 of the EU Cyber Resilience Act. Rules and AI prepare the work. People decide, and a named person files the report. This storyboard follows one fictional manufacturer, Nordhaven Controls, from its first day to a closed case. A second one, Brevaria Motion, connects its ERP and shows how changes reach everyone at once.</p>
-<nav aria-label="Sections"><a href="#onboard">Storyboard</a><a href="#erp">ERP and live updates</a><a href="#how">How triage works</a><a href="#roles">Roles</a><a href="#data">Data to provide</a><a href="#connect">Connect your systems</a><a href="#intake">Vulnerability intake</a><a href="#gaps">Not ready yet</a></nav>
+<p>The Desk helps a manufacturer report actively exploited vulnerabilities under Article 14 of the EU Cyber Resilience Act. Rules and AI prepare the work. People decide, and a named person files the report. This storyboard follows one fictional manufacturer, Nordhaven Controls, from its first day to a closed case. A second one, Brevaria Motion, connects its ERP, adds its own vulnerability list and shows how changes reach everyone at once.</p>
+<nav aria-label="Sections"><a href="#onboard">Storyboard</a><a href="#erp">ERP and live updates</a><a href="#feed">The Data page</a><a href="#how">How triage works</a><a href="#roles">Roles</a><a href="#data">Data to provide</a><a href="#connect">Connect your systems</a><a href="#intake">Vulnerability intake</a><a href="#gaps">Not ready yet</a></nav>
 <div class="cast" id="cast"></div>
 <div class="desk"><div class="t"><div><b>24 hours</b>Early warning, counted from awareness</div><div><b>72 hours</b>Notification, also counted from awareness</div><div><b>14 days</b>Final report, after a fix is available</div></div></div>
 </div></header>
@@ -95,7 +95,7 @@ dialog img{display:block;max-width:none;width:max(100%,680px)}dialog form{positi
 
 
 <section class="band" id="data"><div class="in">
-<h2>The parts list matters most: no parts list, no match</h2>
+<div class="lead"><h2>The parts list matters most: no parts list, no match</h2><p>The company profile and the people are under Settings. The company admin finds everything else in one place, the Data page. It shows what each kind of data is, how it comes in and how much is there now. See <a href="#feed">its scenes</a>.</p></div>
 <table class="stack"><thead><tr><th>Data</th><th>What it contains</th><th>How it gets in</th><th>Why it is needed</th></tr></thead><tbody id="datarows"></tbody></table>
 <div class="files"><div><h3>One part in a parts list file</h3><pre>{
   "bomFormat": "CycloneDX",
@@ -137,7 +137,7 @@ dialog img{display:block;max-width:none;width:max(100%,680px)}dialog form{positi
 </div>
 <div class="match"><div><span class="small">From the advisory</span><strong>spring-beans, 5.3.0 up to but not including 5.3.18</strong></div><span class="eq">In range</span><div><span class="small">From the PC-300 3.1 parts list</span><strong>spring-beans 5.3.17</strong></div></div>
 <p>If a list is unreachable, the Desk keeps using its saved copy. The analyst can also press scan, or type in signals from tickets, customers and threat reports.</p>
-<p><b>Your own vulnerability list comes in through the <a href="#erp">ERP connection</a>.</b> A scanner export cannot be uploaded as a file yet. NVD and OSV are not connected.</p>
+<p><b>Your own vulnerability list comes in two ways.</b> The company admin adds it on the <a href="#feed">Data page</a>, as a CSV file or one entry at a time. Or the <a href="#erp">ERP connection</a> brings it. Each new entry becomes a signal. NVD and OSV are not connected.</p>
 </div></section>
 
 <section class="band navy" id="gaps"><div class="in">
@@ -164,7 +164,7 @@ const R=[
  f:[['Products','PC-300 · version 3.1','10 parts loaded','Upload parts list','Adds products and versions, then uploads a parts list for each version.'],
     ['Settings','Mikkel Dahl · Analyst','Sofie Krag · Approver, representative','Add person','Gives each person a role and duties. Cannot change their own access.'],
     ['Settings','AI steps: on','Daily cost limit','Save','Switches AI on or off, limits its daily cost, sets up the ticket link and lets support in.']],
- y:'Products, people, company settings, AI limits, customer records, the ledger. Reads cases.',x:'Open or change a case, approve or file a report.'},
+ y:'The Data page, products, people, company settings, AI limits, customer records, the company’s own vulnerability list, the ledger. Reads cases.',x:'Open or change a case, approve or file a report.'},
 {n:'Analyst',p:'Mikkel Dahl',s:man('#e8e486',H.long,P.lens),c:'Investigates and drafts',
  f:[['Signals','CVE-2022-22965: Spring','Found by: CISA KEV','Open case','Sees that a product contains an exploited part. Opens a case or dismisses it with a reason.'],
     ['Evidence','spring-beans 5.3.17 in PC-300 3.1','Finding quotes its sources','Confirm match','Confirms affected products, checks the AI finding, classifies the case and records when the company became aware.'],
@@ -240,17 +240,25 @@ const S=[
  ['elena','Everything fills in','Three products with their parts lists, and six customer records with their units, arrive in one step. A record that is removed in the ERP is removed here too.','erpproducts'],
  ['marco','The vulnerability list arrives','Brevaria’s own list comes with it. Each open entry becomes a signal, next to those from the public lists. Marco decides which of them become a case.','erplist'],
  ['giulia','Approve in one browser','Marco has prepared the early warning for Log4Shell in the DR-40. Giulia reads the exact text and approves it.','liveapprove'],
- ['marco','See it in another, at once','Marco’s open page changes by itself, about half a second later in our test. The same holds for every action, and only for people of the same company. Text that Marco is typing stays.','liveafter']]]];
-const FIT=['company','password','product','sbom','signal','ticket'];
-story.innerHTML=S.map(([id,h,l,c,f])=>`<section class="band ${c}" id="${id}"><div class="in"><div class="lead"><h2>${h}</h2><p>${l}</p></div><div class="scenes">${f.map(([w,t,x,i])=>`<article class="scene">${i?`<button type="button" data-i="${i}" aria-label="Enlarge the screen: ${t}"><img src="shots/${i}.webp" alt="Screen of the Desk for: ${t}"${FIT.includes(i)?' class="fit"':''}></button>`:''}<div class="say">${who[w].s}<div><h3>${t}</h3><p class="by">${nm[w]}</p><p>${x}</p></div></div></article>`).join('')}</div>${id==='prove'?'<p class="mute">These are real screens from one run in a test copy on 29 and 30 December 2026, with the offline rules as AI. The run took a few minutes, so its times are closer together than in a real case. The company, people and customers are fictional. The vulnerability, CVE-2022-22965, is real.</p>':id==='erp'?'<p class="mute">These are real screens from a test copy on 30 December 2026. The ERP is a stand-in on the same machine that answers through the same interface as Supabase. A real Supabase project has not been tested yet. Brevaria, its people and its customers are fictional. The vulnerability, CVE-2021-44228, is real.</p>':''}</div></section>`).join('');
+ ['marco','See it in another, at once','Marco’s open page changes by itself, about half a second later in our test. The same holds for every action, and only for people of the same company. Text that Marco is typing stays.','liveafter']]],
+['feed','The Data page: everything the company feeds in, in one place','Only the company admin sees this page. Elena uses it to see, check and add Brevaria’s data.','',[
+ ['elena','See every kind of data','One card for each kind: what it holds, how it comes in, what it is used for and how much is there now. Here the ERP has already filled most of it.','feed'],
+ ['elena','Add one vulnerability','A number and a title are enough. CVE, product, version and part help the analyst. If something is wrong, the Desk says what, and nothing is saved.','entry'],
+ ['elena','Upload the whole list','Elena chooses a CSV file. The Desk first shows what is new, what is already in the list and which lines it refuses. Nothing is saved until Elena presses “Save”.','entrycheck'],
+ ['marco','It reaches the analyst at once','Each new entry becomes a signal. In our test, Marco’s open page showed a new one within half a second. Marco opens a case from it, or dismisses it with a reason.','entrysignals'],
+ ['elena','Follow each entry','The list shows how each entry came in, who added it and when. It also shows whether an entry is new, dismissed or part of a case.','entrylist'],
+ ['elena','Add a customer record','Customers and units work the same way: one record, a CSV file or the ERP. Reports use only the countries and the numbers of units.','customers']]]];
+const FIT=['company','password','product','sbom','signal','ticket','entrycheck'];
+story.innerHTML=S.map(([id,h,l,c,f])=>`<section class="band ${c}" id="${id}"><div class="in"><div class="lead"><h2>${h}</h2><p>${l}</p></div><div class="scenes">${f.map(([w,t,x,i])=>`<article class="scene">${i?`<button type="button" data-i="${i}" aria-label="Enlarge the screen: ${t}"><img src="shots/${i}.webp" alt="Screen of the Desk for: ${t}"${FIT.includes(i)?' class="fit"':''}></button>`:''}<div class="say">${who[w].s}<div><h3>${t}</h3><p class="by">${nm[w]}</p><p>${x}</p></div></div></article>`).join('')}</div>${id==='prove'?'<p class="mute">These are real screens from one run in a test copy on 29 and 30 December 2026, with the offline rules as AI. The run took a few minutes, so its times are closer together than in a real case. The company, people and customers are fictional. The vulnerability, CVE-2022-22965, is real.</p>':id==='erp'?'<p class="mute">These are real screens from a test copy on 30 December 2026. The ERP is a stand-in on the same machine that answers through the same interface as Supabase. A real Supabase project has not been tested yet. Brevaria, its people and its customers are fictional. The vulnerability, CVE-2021-44228, is real.</p>':id==='feed'?'<p class="mute">These are real screens from a test copy on 31 December 2026. Brevaria, its people, its customers and the entries of its own list are fictional. The vulnerabilities with a CVE number are real.</p>':''}</div></section>`).join('');
 story.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;bigi.src=`shots/${b.dataset.i}.webp`;bigi.alt=b.firstChild.alt;bigt.textContent=b.closest('.scene').querySelector('h3').textContent;big.showModal()});
 big.addEventListener('click',e=>{if(e.target===big)big.close()});
 if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 const D=[['Company profile','Legal name, address, contact email, main EU country, time zone','Typed in under Settings','Fills the reports and suggests which national team (CSIRT) receives them'],
 ['People','Name, email, role, duties','Typed in under Settings','Decides who may do what and who gets reminders'],
-['Products','Code, name, category, versions','Typed in under Products','Says what the company is responsible for'],
-['Parts lists (SBOM)','Every software part with name and version. CycloneDX or SPDX, JSON, up to 20 MB and 50,000 parts','One file for each product version, uploaded under Products, or read from an ERP on Supabase','Finds which products contain a vulnerable part'],
-['Customers and units','Record number, product, version, customer, contact, country, units','CSV file uploaded under Products, or read from an ERP on Supabase','Shows which countries and how many units are affected'],
+['Products','Code, name, category, versions','Typed in under Products or Data, or read from an ERP on Supabase','Says what the company is responsible for'],
+['Parts lists (SBOM)','Every software part with name and version. CycloneDX or SPDX, JSON, up to 20 MB and 50,000 parts','One file for each product version, uploaded under Products or Data, or read from an ERP on Supabase','Finds which products contain a vulnerable part'],
+['Customers and units','Record number, product, version, customer, contact, country, units','CSV file or one record at a time, under Data, or read from an ERP on Supabase','Shows which countries and how many units are affected'],
+['Your own vulnerability list','A number and a title. If known: CVE, product, version, part, details, who found it and when','CSV file or one entry at a time, under Data, or read from an ERP on Supabase','Brings in what your own tests and scanners found. Each new entry becomes a signal'],
 ['Case evidence','Tickets, customer reports, threat notes, logs as text','Entered as signals or added to a case','Shows whether there was an attack']];
 const L=['Data','What it contains','How it gets in','Why it is needed'];
 const rows=(D,L)=>D.map(d=>`<tr>${d.map((c,i)=>`<td data-l="${L[i]}"><span>${i?c:`<b>${c}</b>`}</span></td>`).join('')}</tr>`).join('');
@@ -262,11 +270,11 @@ howrows.innerHTML=rows([
 ['Must it be reported?','Suggests a type: exploited vulnerability, severe incident, or neither.','Chooses the type. Going against the suggestion needs a reason.','Exploited vulnerability, in scope.'],
 ['When did we become aware?','Calculates the 24-hour and 72-hour deadlines from the time entered.','Records the time and how the company learned of it. A later change needs an approver.','The clocks start.']],['Question','What the Desk does','What the analyst does','Nordhaven']);
 conrows.innerHTML=rows([
-['Parts lists (SBOM)','The company admin uploads one file for each product version, under Products. A connected ERP brings them by itself.','CycloneDX or SPDX, JSON, up to 20 MB. Without the ERP, someone has to remember each release.','The build system sends the file with every release, using a key that can do nothing else.'],
+['Parts lists (SBOM)','The company admin uploads one file for each product version, under Products or Data. A connected ERP brings them by itself.','CycloneDX or SPDX, JSON, up to 20 MB. Without the ERP, someone has to remember each release.','The build system sends the file with every release, using a key that can do nothing else.'],
 ['Analyst and threat reports','The analyst pastes the text as a signal, or adds it to a case as a source.','Text only, up to 20,000 characters. A PDF cannot be attached as evidence.','Upload a PDF or text file. A shared mailbox turns each message into a signal.'],
 ['Support tickets and customer reports','Pasted in as signals, one at a time.','Nothing is read from a ticket system. The GitHub link only sends tickets out.','The ticket system sends tickets marked “security” to the Desk.'],
-['Customers and units','The company admin uploads a CSV file, or connects an ERP on Supabase that the Desk reads every five minutes.','A CSV file may have up to 5 MB and 50,000 records. Other ERP systems are not connected.','Connections to the ERP systems that customers really use.'],
-['Your own vulnerability list','A connected ERP brings the open entries every five minutes. Others are entered one at a time, as signals.','No import of a scanner export file. A later change in the ERP does not change the signal.','Upload the export. The Desk keeps only what fits your parts.']],['Data','Today','Limits today','Proposed, not built']);
+['Customers and units','The company admin uploads a CSV file or adds one record at a time, on the Data page. Or an ERP on Supabase is connected, and the Desk reads it every five minutes.','A CSV file may have up to 5 MB and 50,000 records. Other ERP systems are not connected.','Connections to the ERP systems that customers really use.'],
+['Your own vulnerability list','The company admin uploads a CSV file or adds one entry at a time, on the Data page. A connected ERP brings the open entries every five minutes.','A CSV file may have up to 5 MB and 1,000 entries. A scanner export works after its columns are renamed to ours. An entry stays as it came in, and a later change in the ERP does not change it.','Read scanner exports as they are, and keep only what fits your parts.']],['Data','Today','Limits today','Proposed, not built']);
 }
 </script>
 </body></html>

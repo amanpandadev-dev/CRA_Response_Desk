@@ -8,9 +8,9 @@ import { Button, count, Empty, Region, Section, useAct, useAsk, useCan, When } f
 
 interface Signal { id: string; source: string; title: string; body: string; cve: string | null; reporter: string | null; received_at: string; status: 'new' | 'in_case' | 'dismissed'; dismissed_reason: string | null; decided_by_name: string | null; case_id: string | null; case_ref: string | null }
 interface Feeds { runs: { source: string; status: string; items: number; detail: string | null; at: string }[]; advisories: number; exploited: number }
-const FROM: Record<string, string> = { ticket: 'Support ticket', customer: 'Customer message', threat_intel: 'Threat note', analyst: 'Added by an analyst', kev: 'CISA KEV list', euvd: 'ENISA EUVD', erp: 'Company vulnerability list' }
+const FROM: Record<string, string> = { ticket: 'Support ticket', customer: 'Customer message', threat_intel: 'Threat note', analyst: 'Added by an analyst', kev: 'CISA KEV list', euvd: 'ENISA EUVD', erp: 'Company vulnerability list', company: 'Company vulnerability list' }
 
-const ICON = { ticket: Ticket, customer: MessageSquare, threat_intel: ShieldAlert, analyst: UserRound, erp: ClipboardList }
+const ICON = { ticket: Ticket, customer: MessageSquare, threat_intel: ShieldAlert, analyst: UserRound, erp: ClipboardList, company: ClipboardList }
 
 export function Signals() {
   const q = useQuery({ queryKey: ['signals'], queryFn: () => get<Signal[]>('/signals'), refetchInterval: 30_000 })
@@ -67,7 +67,7 @@ function Row({ s, picked, toggle, dismiss }: { s: Signal; picked?: boolean; togg
     <li><div className={toggle ? 'sig' : 'sig flat'}>
       {toggle && <input type="checkbox" id={id} checked={picked} onChange={toggle} />}
       <Icon className="i" aria-hidden />
-      <div className="stack" style={{ gap: 4 }}><h3>{toggle ? <label htmlFor={id}>{s.title}</label> : s.title}</h3><p className="soft">{FROM[s.source] ?? 'Feed'}{s.cve && `, ${s.cve}`}{s.reporter && !['kev', 'euvd', 'erp'].includes(s.source) && `, from ${s.reporter}`}, {ago(s.received_at)}</p>
+      <div className="stack" style={{ gap: 4 }}><h3>{toggle ? <label htmlFor={id}>{s.title}</label> : s.title}</h3><p className="soft">{FROM[s.source] ?? 'Feed'}{s.cve && `, ${s.cve}`}{s.reporter && !['kev', 'euvd', 'erp', 'company'].includes(s.source) && `, from ${s.reporter}`}, {ago(s.received_at)}</p>
         {s.body.length > 240 ? <Fold text={s.body} /> : <p className="quote">{s.body}</p>}
         {s.status !== 'new' && <p className="soft">{s.case_id ? <>In case <Link to={`/cases/${s.case_id}/evidence`}>{s.case_ref}</Link></> : `Dismissed by ${s.decided_by_name}${s.dismissed_reason ? `: ${s.dismissed_reason}` : ''}`}</p>}</div>
       {dismiss && <Button kind="plain" onClick={dismiss}>Dismiss</Button>}

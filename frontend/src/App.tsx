@@ -12,6 +12,7 @@ import { Approvals } from './pages/Approvals'
 import { Board } from './pages/Board'
 import { CasePage } from './pages/Case'
 import { Companies } from './pages/Companies'
+import { Data } from './pages/Data'
 import { Learning } from './pages/Learning'
 import { Ledger } from './pages/Ledger'
 import { Ops } from './pages/Ops'
@@ -101,6 +102,7 @@ function Shell({ me }: { me: Me }) {
               <Route path="/cases/:id/*" element={<CasePage />} />
               <Route path="/signals" element={<Signals />} />
               <Route path="/approvals" element={<Approvals />} />
+              <Route path="/data/*" element={<Data />} />
               <Route path="/products" element={<Products />} />
               <Route path="/learning" element={<Learning />} />
               <Route path="/oversight" element={<Oversight />} />

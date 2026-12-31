@@ -1,9 +1,10 @@
-"""Reads a CSV file of customers and units. It only reads: registry.import_installed decides and saves.
+"""Reads a CSV file: customers and units here, the vulnerability list in intake.py. It only reads, others decide and save.
 A value that could mean two things, such as 1.200 units, is refused with its line, never guessed."""
 
 import csv
 import io
 import re
+from collections.abc import Callable
 
 from .errors import DeskError
 
@@ -29,7 +30,12 @@ def text_of(raw: bytes) -> str:
 
 
 def parse(raw: bytes) -> dict:
-    """Returns good rows, refused lines with the reason, and column names that were not used."""
+    f = read(raw, COLUMNS, NEEDED, problem, MAX_ROWS)
+    return f | {"rows": [{"line": r["line"]} | row(r) for r in f["rows"]]}
+
+
+def read(raw: bytes, columns: tuple[str, ...], needed: tuple[str, ...], check: Callable[[dict, bool], str | None], most: int) -> dict:
+    """Returns good rows as text, refused lines with the reason, and column names that were not used."""
     text = text_of(raw).lstrip("\r\n")
     first = text.split("\n", 1)[0]
     mark = max(";,\t", key=first.count)
@@ -37,29 +43,29 @@ def parse(raw: bytes) -> dict:
     rows, refused, seen = [], [], {}
     try:
         head = [h.strip().lower() for h in next(lines, [])]
-        if missing := [c for c in NEEDED if c not in head]:
+        if missing := [c for c in needed if c not in head]:
             raise DeskError(f"The first line must name the columns. Missing: {', '.join(missing)}.")
-        if twice := [c for c in COLUMNS if head.count(c) > 1]:
+        if twice := [c for c in columns if head.count(c) > 1]:
             raise DeskError(f"This column is there twice: {', '.join(twice)}.")
         for cells in lines:
             if not any(c.strip() for c in cells):
                 continue
-            if len(rows) + len(refused) >= MAX_ROWS:
-                raise DeskError(f"This file has more than {MAX_ROWS:,} records. Split it.")
-            r = {h: c.strip() for h, c in zip(head, cells, strict=False) if h in COLUMNS}
-            why = problem(r, len(cells) > len(head) and any(c.strip() for c in cells[len(head):]))
+            if len(rows) + len(refused) >= most:
+                raise DeskError(f"This file has more than {most:,} records. Split it.")
+            r = {h: c.strip() for h, c in zip(head, cells, strict=False) if h in columns}
+            why = check(r, len(cells) > len(head) and any(c.strip() for c in cells[len(head):]))
             if not why and r["id"] in seen:
                 why = f"The id is already on line {seen[r['id']]}."
             if why:
                 refused.append({"line": lines.line_num, "id": r.get("id", ""), "why": why})
                 continue
             seen[r["id"]] = lines.line_num
-            rows.append({"line": lines.line_num} | row(r))
+            rows.append({"line": lines.line_num} | r)
     except csv.Error as e:
         raise DeskError(f"Line {lines.line_num} is not valid CSV.") from e
     if not rows and not refused:
         raise DeskError("This file has no records under its first line.")
-    return {"rows": rows, "refused": refused, "ignored": [h for h in head if h and h not in COLUMNS]}
+    return {"rows": rows, "refused": refused, "ignored": [h for h in head if h and h not in columns]}
 
 
 def row(r: dict) -> dict:
@@ -68,12 +74,18 @@ def row(r: dict) -> dict:
             "country": r["country"].upper(), "units": int(r["units"]), "confidence": (r.get("confidence") or "likely").lower()}
 
 
-def problem(r: dict, too_many: bool) -> str | None:
+def common(r: dict, needed: tuple[str, ...], too_many: bool) -> str | None:
     if too_many:
         return "This line has more values than there are columns."
-    if empty := [c for c in NEEDED if not r.get(c)]:
+    if empty := [c for c in needed if not r.get(c)]:
         return f"Empty: {', '.join(empty)}."
-    if any("\x00" in v for v in r.values()) or len(r["id"]) > 100 or len(r["customer"]) > 200 or len(r.get("contact", "")) > 200:
+    return "A value holds a character that is not text." if any("\x00" in v for v in r.values()) else None
+
+
+def problem(r: dict, too_many: bool) -> str | None:
+    if why := common(r, NEEDED, too_many):
+        return why
+    if len(r["id"]) > 100 or len(r["customer"]) > 200 or len(r.get("contact", "")) > 200:
         return "A value is too long. The id may have 100 characters, customer and contact 200."
     if not re.fullmatch(r"[A-Za-z]{2}", r["country"]):
         return "Write the country as two letters, such as DE."

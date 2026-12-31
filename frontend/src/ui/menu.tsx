@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpenCheck, Building2, ChevronsUpDown, CircleCheckBig, Cpu, FolderClock, GraduationCap, type LucideIcon, Package, Radar, Scale, Server, Settings } from 'lucide-react'
+import { BookOpenCheck, Building2, ChevronsUpDown, CircleCheckBig, Cpu, Database, FolderClock, GraduationCap, type LucideIcon, Package, Radar, Scale, Server, Settings } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { get, post } from '../lib/api'
 import { timeZone, zoneName } from '../lib/time'
@@ -12,6 +12,7 @@ const PAGES: Page[] = [
   { to: '/cases', label: 'Cases', icon: FolderClock, group: 'Work', action: 'case.read' },
   { to: '/signals', label: 'Signals', icon: Radar, group: 'Work', action: 'case.read' },
   { to: '/approvals', label: 'Approvals', icon: CircleCheckBig, group: 'Work', action: 'case.read', roles: ['analyst', 'approver', 'support'] },
+  { to: '/data', label: 'Data', icon: Database, group: 'Knowledge', action: 'data.manage' },
   { to: '/products', label: 'Products', icon: Package, group: 'Knowledge', action: 'product.read' },
   { to: '/learning', label: 'Learning', icon: GraduationCap, group: 'Knowledge', action: 'learning.read', roles: ['analyst', 'approver', 'auditor', 'support'] },
   { to: '/oversight', label: 'Oversight', icon: Scale, group: 'Proof', action: 'oversight.read' },
