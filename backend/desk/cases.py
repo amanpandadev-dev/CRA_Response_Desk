@@ -37,8 +37,8 @@ def touch(ctx: Ctx, case_id: UUID) -> None:
 # ---------------------------------------------------------------- signals
 def add_signal(ctx: Ctx, *, source: str, key: str, title: str, body: str, cve: str | None = None, reporter: str | None = None, received_at: datetime | None = None) -> dict | None:
     """Returns None when the same signal was already taken in."""
-    row = ctx.one("""INSERT INTO signals (source, dedupe_key, title, body, cve, reporter, received_at) VALUES (%s,%s,%s,%s,%s,%s,%s)
-                     ON CONFLICT (tenant_id, dedupe_key) DO NOTHING RETURNING *""", source, key, title[:300], body[:20000], cve, reporter, received_at or clock.now())
+    row = ctx.one("""INSERT INTO signals (source, dedupe_key, title, body, cve, reporter, received_at, added_by) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+                     ON CONFLICT (tenant_id, dedupe_key) DO NOTHING RETURNING *""", source, key, title[:300], body[:20000], cve, reporter, received_at or clock.now(), ctx.actor_id)
     if row:
         ctx.log("signal.received", "signal", row["id"], source=source, title=row["title"], cve=cve, body_sha256=sha256(row["body"]))
     return row

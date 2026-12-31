@@ -6,6 +6,7 @@ Everything here is fictional except `feeds/advisories.json`, which holds real pu
 | --- | --- | --- |
 | `sboms/` | Made-up products with real package names and versions | Ours |
 | `erp/` | Made-up customers and installed units | Ours |
+| `brevaria-vulnerability-list.csv` | A made-up list for the demo company Brevaria, to upload on the Data page. The CVE identifiers are real | Ours |
 | `demo-users.json` | Made-up people and the shared demo password | Ours |
 | `walkthrough.json` | A made-up manufacturer and its people, onboarded by `scripts/walkthrough.py` | Ours |
 | `gold/` | Hand-labelled examples for the accuracy tests, labelled by one author | Ours |

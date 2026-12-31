@@ -13,6 +13,7 @@ from .. import (
     companies,
     evidence,
     facts,
+    intake,
     learning,
     ledger,
     library,
@@ -613,6 +614,63 @@ def sync_installed(ctx: Ctx = need("product.write")) -> dict:
     if not path.exists():
         raise DeskError("No ERP is connected. Set it up under Settings.")
     return registry.import_installed(ctx, "erp-simulated", json.loads(path.read_text())["rows"])
+
+
+# ---------------------------------------------------------------- the Data page
+@r.get("/data")
+def data(ctx: Ctx = need("data.manage")) -> dict:
+    return intake.overview(ctx)
+
+
+@r.get("/data/vulnerabilities")
+def own_vulnerabilities(q: str = Query("", max_length=100), ctx: Ctx = need("data.manage")) -> dict:
+    return intake.entries(ctx, q)
+
+
+class NewVulnerability(In):
+    id: str
+    title: str
+    cve: str = ""
+    product: str = ""
+    version: str = ""
+    component: str = ""
+    details: str = ""
+    found_by: str = ""
+    found_on: str = ""
+
+
+@r.post("/data/vulnerabilities")
+def add_vulnerability(body: NewVulnerability, ctx: Ctx = need("data.manage")) -> dict:
+    return {"id": intake.add_entry(ctx, body.model_dump())["id"]}
+
+
+@r.post("/data/vulnerabilities/upload")
+def upload_vulnerabilities(file: UploadFile = File(), check: bool = Form(True), ctx: Ctx = need("data.manage")) -> dict:
+    from ..unitfile import MAX_BYTES
+
+    return intake.upload_entries(ctx, file.file.read(MAX_BYTES + 1), check)
+
+
+@r.get("/data/customers")
+def all_customers(q: str = Query("", max_length=100), ctx: Ctx = need("data.manage")) -> dict:
+    return intake.customers(ctx, q)
+
+
+class NewCustomer(In):
+    id: str
+    product: str
+    version: str = ""
+    customer: str
+    contact: str = ""
+    country: str
+    units: str
+    confidence: str = ""
+
+
+@r.post("/data/customers")
+def add_customer(body: NewCustomer, ctx: Ctx = need("data.manage")) -> dict:
+    intake.add_customer(ctx, body.model_dump())
+    return {"ok": True}
 
 
 # ---------------------------------------------------------------- proof and oversight

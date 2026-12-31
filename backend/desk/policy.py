@@ -35,6 +35,7 @@ ACTIONS: dict[str, set[str]] = {
     "product.read": INSIDE | {SUPPORT},
     "product.write": {ADMIN},
     "customer.read": {ANALYST, APPROVER, ADMIN},  # customer names and contacts, never for AI, auditors or support
+    "data.manage": {ADMIN},            # the Data page: everything the company feeds the Desk with, customers included
     # proof
     "ledger.read": {APPROVER, ADMIN, AUDITOR, SUPPORT},
     "evidence.export": {APPROVER, AUDITOR},

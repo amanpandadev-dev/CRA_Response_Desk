@@ -10,7 +10,7 @@ from uuid import UUID
 
 import httpx
 
-from .. import cases, clock, registry, security, unitfile
+from .. import cases, clock, intake, registry, security, unitfile
 from ..config import settings
 from ..db import Ctx, j, tenant_tx
 from ..errors import DeskError
@@ -172,10 +172,8 @@ def _vulnerability(ctx: Ctx, v: dict) -> bool:
         return False
     cve = _text(v, "cve", 30).upper()
     cve = cve if re.fullmatch(r"CVE-\d{4}-\d{4,}", cve) else None
-    where = " ".join(x for x in (_text(v, "product_code", 80), _text(v, "version", 80)) if x)
-    facts = [("Entry", ref), ("Product", where), ("Part", _text(v, "component", 200)), ("Found by", _text(v, "found_by", 100)), ("Found on", _text(v, "found_on", 10))]
-    body = "\n".join([_text(v, "details", 10_000), "", *(f"{k}: {x}" for k, x in facts if x)]).strip()
-    return bool(cases.add_signal(ctx, source="erp", key=f"erp:{ref}", title=title, body=body, cve=cve, reporter="Company vulnerability list"))
+    more = {k: _text(v, "product_code" if k == "product" else k, intake.LONGEST[k]) for k in ("product", "version", "component", "details", "found_by", "found_on")}
+    return bool(intake.save_entry(ctx, "erp", {"id": ref, "title": title, "cve": cve} | more))
 
 
 def sync_tenant(tenant_id: UUID) -> None:

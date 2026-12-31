@@ -45,9 +45,13 @@ The product admin adds companies and their first admins on the **Companies** pag
 
 “Forgot your password?” on the sign-in page only tells these people that someone asked. Check by phone that the request is real, then send the link. It works once, for 72 hours. The old password works until then.
 
+## The Data page
+
+Only a company admin sees **Data**. It lists every kind of data the Desk works with: what it holds, how it comes in, what it is used for and what is there now. Products, parts lists, customers and the company's own vulnerabilities can be added there, one at a time or as a file.
+
 ## Customers and units
 
-A company admin uploads them on the **Products** page as a CSV file, up to 5 MB and 50,000 records. The page offers an example file.
+A company admin uploads them on the **Data** or **Products** page as a CSV file, up to 5 MB and 50,000 records. The page offers an example file. A single record can be typed in on the **Data** page.
 
 | Column | Needed | Notes |
 |---|---|---|
@@ -58,6 +62,20 @@ A company admin uploads them on the **Products** page as a CSV file, up to 5 MB 
 | `contact`, `confidence` | No | Confidence is `confirmed`, `likely` or `unknown`. Empty means `likely` |
 
 The Desk first shows what would change, and saves only after that. Lines with mistakes are listed and left out. “Every customer” also removes the records that are not in the file. A line with a mistake never removes a record. Commas, semicolons and tabs all work, and so do the text formats Excel writes.
+
+## Your own vulnerability list
+
+A company admin adds entries on the **Data** page, one at a time or as a CSV file with up to 1,000 entries. They can also come from the ERP. The page offers an example file, and `synthetic-data/brevaria-vulnerability-list.csv` fits the demo company Brevaria.
+
+| Column | Needed | Notes |
+|---|---|---|
+| `id` | Yes | The number in your own list. One id is one entry, whichever way it came in |
+| `title` | Yes | Up to 250 characters |
+| `cve` | No | Such as `CVE-2021-44228` |
+| `product`, `version`, `component` | No | The product code must be under Products |
+| `details`, `found_by`, `found_on` | No | The day as `2026-12-31` |
+
+Each new entry becomes a signal. An analyst opens a case from it or dismisses it. An entry that is there already stays as it is, because it may be evidence in a case. To correct one, dismiss its signal and add it again under a new id. A scanner export works after its columns are renamed to these.
 
 ## Connect an ERP
 
