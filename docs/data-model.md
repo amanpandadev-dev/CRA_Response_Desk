@@ -16,6 +16,7 @@ the current tenant, and forced row-level security. Foreign keys include the tena
 | Learning | `corrections` | Kept inside the organisation |
 | Proof | `ledger`, `files` | The ledger only grows. Each entry carries the hash of the one before |
 | Outside | `integrations`, `tickets`, `servicenow_mock`, `notices` | Tokens and the ERP key are encrypted. `servicenow_mock` is a stand-in |
+| Help chat | `help_chats`, `help_messages` | One open chat a person. Messages cannot be changed or deleted. Nothing removes old chats by itself yet |
 | Operations | `tenant_health`, `ops_alerts` | Counts only, for the platform team |
 
 ## Report states

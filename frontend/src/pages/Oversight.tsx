@@ -9,7 +9,7 @@ interface View {
   steps: { step: string; provider: string; model: string; calls: number; failed: number; tokens_in: number; tokens_out: number; cost_usd: number; latency_ms: number }[]
   cases: { id: string; ref: string; title: string; calls: number; tokens_in: number; tokens_out: number; cost_usd: number }[]
 }
-const STEP: Record<string, string> = { match: 'Match parts', investigate: 'Investigate', draft: 'Draft', check: 'Check' }
+const STEP: Record<string, string> = { match: 'Match parts', investigate: 'Investigate', draft: 'Draft', check: 'Check', help: 'Help chat' }
 
 export function Oversight() {
   const q = useQuery({ queryKey: ['oversight'], queryFn: () => get<View>('/oversight'), refetchInterval: 30_000 }), can = useCan(), act = useAct(), me = useMe(), [dialog, ask] = useAsk(), admin = can('tenant.admin')

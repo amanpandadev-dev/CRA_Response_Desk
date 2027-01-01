@@ -14,7 +14,7 @@ EXPECTED = {
     "self.read": {A, P, T, U, OP, PA, S}, "self.update": {A, P, T, U, OP, PA, S}, "case.read": {A, P, T, U, S}, "case.open": {A}, "case.edit": {A}, "case.close": {A}, "case.close_confirm": {P}, "awareness.confirm": {P},
     "ai.request": {A}, "report.edit": {A, P}, "report.submit": {A}, "report.decide": {P}, "report.file": {P}, "contradiction.decide": {A}, "ticket.request": {A}, "ticket.decide": {P},
     "learning.read": {A, P, T, U, S}, "learning.decide": {P}, "product.read": {A, P, T, U, S}, "product.write": {T}, "customer.read": {A, P, T}, "data.manage": {T}, "ledger.read": {P, T, U, S}, "evidence.export": {P, U},
-    "oversight.read": {A, P, T, U, S}, "tenant.admin": {T}, "ops.read": {OP}, "ops.support": {OP, PA}, "company.manage": {PA},
+    "oversight.read": {A, P, T, U, S}, "tenant.admin": {T}, "ops.read": {OP}, "ops.support": {OP, PA}, "company.manage": {PA}, "help.use": {A, P, T, U}, "help.answer": {OP},
 }
 OPEN = {"/api/login", "/api/config", "/api/password/forgot", "/api/password/set"}
 
@@ -40,7 +40,7 @@ def test_auditors_and_support_can_change_nothing():
     for x in router.routes:
         if isinstance(x, APIRoute) and x.methods - {"GET", "HEAD"} and x.path not in OPEN:
             for role in (U, S):
-                assert not policy.allowed(role, action_of(x)) or action_of(x) == "self.update", (role, x.path)
+                assert not policy.allowed(role, action_of(x)) or action_of(x) in ("self.update", "help.use"), (role, x.path)  # asking a question changes no case
 
 
 @pytest.mark.parametrize("role", [A, P, T, U])

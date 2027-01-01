@@ -1,9 +1,9 @@
-"""The three single-call steps: matcher, drafter, checker."""
+"""The four single-call steps: matcher, drafter, checker, helper."""
 
 from .. import guard
 from .gateway import Call, ask
-from .prompts import CHECKER, DRAFTER, MATCHER, wrap
-from .schemas import CheckOut, DraftOut, MatchOut
+from .prompts import CHECKER, DRAFTER, HELPER, MATCHER, wrap
+from .schemas import CheckOut, DraftOut, HelpOut, MatchOut
 
 
 def rank_leftovers(call: Call, advisory: dict, leftovers: list[dict]) -> list[dict]:
@@ -67,3 +67,27 @@ def check_draft(call: Call, draft: dict[str, str | None], written: list[str], fa
     data = {"draft": draft, "written_fields": written, "facts": facts, "facts_as_text": {k: guard.fact_text(k, v) for k, v in facts.items()}, "earlier_reports": earlier}
     _, out = ask(call, system=CHECKER, messages=[{"role": "user", "content": wrap(data)}], data=data, schema=CheckOut, check=check)
     return [p.model_dump() for p in out.problems]
+
+
+def answer_help(call: Call, question: str, earlier: list[dict], articles: list[dict]) -> HelpOut:
+    """earlier: what was said before in this chat. articles: everything the helper may say."""
+    by_id = {a["id"]: a for a in articles}
+
+    def check(out: HelpOut) -> list[str]:
+        if not out.found:
+            return []
+        bad = [f"There is no article {i}." for i in out.article_ids if i not in by_id]
+        if not out.answer.strip() or not out.article_ids:
+            bad.append("An answer needs text and the ids of its articles.")
+        if len(out.answer) > 900:
+            bad.append("The answer is over 900 characters.")
+        said = {i: f"{by_id[i]['title']} {by_id[i]['text']}" for i in out.article_ids if i in by_id}
+        if made_up := guard.unsupported(out.answer, said | {"question": question}):
+            bad.append(f"The articles named do not say this: {', '.join(made_up)}.")
+        if guard.FORBIDDEN.search(out.answer):
+            bad.append("It mentions a legal route the Desk never suggests.")
+        return bad
+
+    data = {"question": question, "earlier": earlier, "articles": [{k: a[k] for k in ("id", "title", "text")} for a in articles]}
+    _, out = ask(call, system=HELPER, messages=[{"role": "user", "content": wrap(data)}], data=data, schema=HelpOut, check=check)
+    return out  # type: ignore[return-value]

@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     ai_model_investigator: str = ""
     ai_model_drafter: str = ""
     ai_model_checker: str = ""
+    ai_model_helper: str = ""
     ai_price_input: Decimal | None = Field(None, ge=0)  # US dollars per million tokens, for models that model_prices does not list
     ai_price_output: Decimal | None = Field(None, ge=0)
     ai_timeout_seconds: float = 60

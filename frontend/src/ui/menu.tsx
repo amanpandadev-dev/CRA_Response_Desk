@@ -1,9 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpenCheck, Building2, ChevronsUpDown, CircleCheckBig, Cpu, Database, FolderClock, GraduationCap, type LucideIcon, Package, Radar, Scale, Server, Settings } from 'lucide-react'
+import { BookOpenCheck, Building2, ChevronsUpDown, CircleCheckBig, Cpu, Database, FolderClock, GraduationCap, Headset, type LucideIcon, Package, Radar, Scale, Server, Settings } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { get, post } from '../lib/api'
 import { timeZone, zoneName } from '../lib/time'
 import type { CaseRow, Me } from '../lib/types'
+import { type HelpRequest, stateOf } from './asks'
 import { mine } from './path'
 import { Button, forgetTyped, plain } from './kit'
 
@@ -19,6 +20,7 @@ const PAGES: Page[] = [
   { to: '/ledger', label: 'Ledger', icon: BookOpenCheck, group: 'Proof', action: 'ledger.read' },
   { to: '/admin', label: 'Settings', icon: Settings, group: 'Administration', action: 'tenant.admin' },
   { to: '/companies', label: 'Companies', icon: Building2, group: 'Administration', action: 'company.manage' },
+  { to: '/help-requests', label: 'Help requests', icon: Headset, group: 'Work', action: 'help.answer' },
   { to: '/ops', label: 'Platform', icon: Server, group: 'Administration', action: 'ops.read' },
 ]
 const ENGINE: Record<Me['ai_provider'], string> = { offline: 'built-in rules', anthropic: 'Claude', openai: 'OpenAI', azure: 'Azure OpenAI', nvidia: 'NVIDIA’s trial service, which is for fictional data only' }
@@ -30,8 +32,10 @@ function useWaiting(me: Me): Record<string, number> {
   const cases = useQuery({ queryKey: ['cases', false], queryFn: () => get<CaseRow[]>('/cases?closed=false'), enabled: has('/cases'), refetchInterval: 30_000 })
   const signals = useQuery({ queryKey: ['signals'], queryFn: () => get<{ status: string }[]>('/signals'), enabled: has('/signals') && can('case.open'), refetchInterval: 30_000 })
   const wait = useQuery({ queryKey: ['approvals'], queryFn: () => get<{ reports: { status: string }[]; awareness: unknown[]; closing: unknown[]; tickets: unknown[] }>('/approvals'), enabled: has('/approvals') && can('report.decide'), refetchInterval: 30_000 })
+  const asks = useQuery({ queryKey: ['help-requests'], queryFn: () => get<HelpRequest[]>('/help/requests'), enabled: has('/help-requests'), refetchInterval: 15_000 })
   const w = can('report.decide') ? wait.data : undefined, rep = me.duties.includes('representative')
   return {
+    '/help-requests': asks.data?.filter((r) => stateOf(r, me.id).due).length ?? 0,
     '/cases': cases.data?.filter((c) => mine(c, me.role, me.duties)).length ?? 0,
     '/signals': (can('case.open') && signals.data?.filter((s) => s.status === 'new').length) || 0,
     '/approvals': w ? w.reports.filter((r) => r.status === 'pending_approval' || rep).length + w.awareness.length + w.closing.length + w.tickets.length : 0,

@@ -48,5 +48,11 @@ class Problem(Out):
     quote: str
 
 
+class HelpOut(Out):
+    found: bool
+    answer: str
+    article_ids: list[str]
+
+
 class CheckOut(Out):
     problems: list[Problem]

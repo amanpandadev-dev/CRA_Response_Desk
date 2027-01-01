@@ -24,7 +24,9 @@ steps, so with several models enter the price of the dearest. NVIDIA's trial ser
 | Draft | 4 documents × 3 versions | 12 |
 | Check | 4 documents × 3 versions, plus one for each edit by hand | 12 or more |
 
-That is 49 calls before retries. An answer that fails a check is asked for once more.
+The help chat is not part of a case. Each question is one call, or two if the first answer fails a check. It counts towards the daily cap, and people can send 15 messages a minute each.
+
+One case can use 49 calls before retries. An answer that fails a check is asked for once more.
 
 ## Ways to spend less
 

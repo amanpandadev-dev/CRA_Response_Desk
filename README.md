@@ -65,6 +65,10 @@ Three more providers work the same way. Set these in `.env`, then run `docker co
 **Only `nvidia` has been tried against the real service, and Nemotron did not pass** ([results](docs/testing/nemotron-evaluation.md)). The other three have been tested against a stub only. Before relying on one, set the same variables in your
 shell and run `DESK_EVAL_PROVIDER=NAME uv run pytest -s tests/test_evals.py` in `backend/`. Except for `nvidia`, that costs money.
 
+## Help chat
+
+**Dex**, the figure in the bottom right corner, answers questions about using the Desk from `backend/desk/library/help.json`. When it does not know, or when someone asks for a person, the chat goes to the development team. To try it, sign in as **Lena Vogt** and ask something Dex cannot know. Then sign in as **Dev Rao** in a private window, open **Help requests** and join.
+
 ## Check it
 
 ```bash
@@ -101,5 +105,7 @@ Before that, read [what still needs a decision](docs/runbook.md#before-real-use)
 
 [Architecture](docs/architecture.md), [data model](docs/data-model.md), [runbook](docs/runbook.md), [threat model](docs/threat-model.md),
 [who may do what: AI, rules and people](docs/autonomy.md), [AI cost](docs/tokenomics.md)
+
+Dex's pictures in `frontend/src/ui/dex` are stills of the 3D character from the author's Voice Avatar project, built on CC0 MakeHuman parts.
 
 Advisory data from the GitHub Advisory Database, CC-BY 4.0. Exploited-vulnerability list from CISA KEV, CC0. See `synthetic-data/MANIFEST.md`.

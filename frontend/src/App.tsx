@@ -14,6 +14,7 @@ import { CasePage } from './pages/Case'
 import { Companies } from './pages/Companies'
 import { Data } from './pages/Data'
 import { Learning } from './pages/Learning'
+import { HelpRequests } from './pages/HelpRequests'
 import { Ledger } from './pages/Ledger'
 import { Ops } from './pages/Ops'
 import { Oversight } from './pages/Oversight'
@@ -21,6 +22,7 @@ import { Products } from './pages/Products'
 import { SetPassword } from './pages/SetPassword'
 import { SignIn } from './pages/SignIn'
 import { Signals } from './pages/Signals'
+import { Helper } from './ui/helper'
 import { Button, Empty, Failed, Loading, MeContext, useAct } from './ui/kit'
 import { Menu, pagesFor } from './ui/menu'
 import { Palette } from './ui/palette'
@@ -109,6 +111,7 @@ function Shell({ me }: { me: Me }) {
               <Route path="/ledger" element={<Ledger />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/companies" element={<Companies />} />
+              {me.permissions.includes('help.answer') && <Route path="/help-requests/:tenant?/:chat?" element={<HelpRequests />} />}
               <Route path="/ops" element={<Ops />} />
               <Route path="/notices" element={<Notices />} />
               <Route path="/account" element={<Account />} />
@@ -118,6 +121,7 @@ function Shell({ me }: { me: Me }) {
           </div></main>
         </div>
       </div>
+      {me.permissions.includes('help.use') && <Helper me={me} />}
       {open === 'menu' && <Drawer close={close}><Menu me={me} home={home} /></Drawer>}
       {open === 'find' && <Palette me={me} pages={pages} close={close} help={() => setOpen('help')} flip={flip} />}
       {open === 'help' && <Help close={close} />}

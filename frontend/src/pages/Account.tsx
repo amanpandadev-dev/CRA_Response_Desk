@@ -16,11 +16,11 @@ export function Account() {
 }
 
 export function Notices() {
-  const q = useQuery({ queryKey: ['notices'], queryFn: () => get<{ id: string; case_id: string | null; level: string; message: string; created_at: string; read_at: string | null }[]>('/notices') }), act = useAct()
+  const q = useQuery({ queryKey: ['notices'], queryFn: () => get<{ id: string; case_id: string | null; level: string; message: string; created_at: string; read_at: string | null }[]>('/notices') }), act = useAct(), me = useMe()
   return (
     <>
       <div className="head"><div><h1>Notices</h1><p>Reminders and requests sent to you.</p></div><Button busy={act.busy} disabled={!q.data?.some((n) => !n.read_at)} onClick={() => act.run(() => post('/notices/read'))}>Mark all as read</Button></div>
-      <Section title="Latest"><Region q={q} what="notices" empty={<Empty title="Nothing yet">Reminders arrive here 12, 6 and 2 hours before a deadline.</Empty>}>{(rows) => <ul className="list">{rows.map((n) => <li key={n.id}><div className="between"><span className={n.level === 'overdue' ? 'late-text' : ''} style={{ fontWeight: n.read_at ? undefined : 550 }}>{!n.read_at && <span className="sr">Unread: </span>}{n.message}</span>{n.case_id && <Link to={`/cases/${n.case_id}`}>Open the case</Link>}</div><span className="soft"><When at={n.created_at} /></span></li>)}</ul>}</Region></Section>
+      <Section title="Latest"><Region q={q} what="notices" empty={<Empty title="Nothing yet">Reminders arrive here 12, 6 and 2 hours before a deadline.</Empty>}>{(rows) => <ul className="list">{rows.map((n) => <li key={n.id}><div className="between"><span className={n.level === 'overdue' ? 'late-text' : ''} style={{ fontWeight: n.read_at ? undefined : 550 }}>{!n.read_at && <span className="sr">Unread: </span>}{n.message}</span>{n.case_id && <Link to={`/cases/${n.case_id}`}>Open the case</Link>}{n.level === 'help' && me.permissions.includes('help.answer') && <Link to="/help-requests">Open help requests</Link>}</div><span className="soft"><When at={n.created_at} /></span></li>)}</ul>}</Region></Section>
     </>
   )
 }

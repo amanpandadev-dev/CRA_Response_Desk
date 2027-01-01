@@ -13,6 +13,7 @@ from .. import (
     companies,
     evidence,
     facts,
+    helpdesk,
     intake,
     learning,
     ledger,
@@ -904,3 +905,83 @@ def leave(request: Request, ctx: Ctx = need("ops.support", home=True)) -> dict:
             t.log("support.session_ended", "support_grant", s["support_grant"])
         ctx.run("UPDATE sessions SET support_tenant=NULL, support_grant=NULL WHERE id=%s", request.state.sid)
     return {"ok": True}
+
+
+# ---------------------------------------------------------------- help chat
+class Message(In):
+    body: str = Field(min_length=1, max_length=2000)
+
+
+class Done(In):
+    solved: bool
+
+
+class Seen(In):
+    chat: UUID
+    up_to: int = Field(ge=0, le=2**62)
+
+
+@r.get("/help")
+def help_chat(ctx: Ctx = need("help.use")) -> dict:
+    return helpdesk.mine(ctx)
+
+
+@r.post("/help/messages")
+def help_write(body: Message, later: BackgroundTasks, ctx: Ctx = need("help.use")) -> dict:
+    from .app import LIMITER
+
+    if not LIMITER.ok(f"help:{ctx.actor_id}", 15):
+        raise TooMany("That was a lot at once. Wait a minute, then go on.")
+    got = helpdesk.write(ctx, body.body)
+    if got["ask_dex"]:
+        later.add_task(helpdesk.answer, ctx.tenant_id, got["chat"], got["message"])  # after the message is saved
+    return {"ok": True}
+
+
+@r.post("/help/team")
+def help_team(ctx: Ctx = need("help.use")) -> dict:
+    return helpdesk.ask_team(ctx)
+
+
+@r.post("/help/dex")
+def help_dex(ctx: Ctx = need("help.use")) -> dict:
+    return helpdesk.back_to_dex(ctx)
+
+
+@r.post("/help/close")
+def help_close(body: Done, ctx: Ctx = need("help.use")) -> dict:
+    return helpdesk.finish(ctx, body.solved)
+
+
+@r.post("/help/seen")
+def help_seen(body: Seen, ctx: Ctx = need("help.use")) -> dict:
+    return helpdesk.seen(ctx, body.chat, body.up_to)
+
+
+@r.get("/help/requests")
+def help_requests(ctx: Ctx = need("help.answer", home=True)) -> list[dict]:
+    return helpdesk.requests(ctx)
+
+
+@r.get("/help/requests/{tenant}/{chat}")
+def help_request(tenant: UUID, chat: UUID, ctx: Ctx = need("help.answer", home=True)) -> dict:
+    return helpdesk.read(ctx, tenant, chat)
+
+
+class Join(In):
+    take_over: bool = False
+
+
+@r.post("/help/requests/{tenant}/{chat}/join")
+def help_join(tenant: UUID, chat: UUID, body: Join, ctx: Ctx = need("help.answer", home=True)) -> dict:
+    return helpdesk.join(ctx, tenant, chat, body.take_over)
+
+
+@r.post("/help/requests/{tenant}/{chat}/reply")
+def help_reply(tenant: UUID, chat: UUID, body: Message, ctx: Ctx = need("help.answer", home=True)) -> dict:
+    return helpdesk.reply(ctx, tenant, chat, body.body)
+
+
+@r.post("/help/requests/{tenant}/{chat}/close")
+def help_end(tenant: UUID, chat: UUID, body: Done, ctx: Ctx = need("help.answer", home=True)) -> dict:
+    return helpdesk.end(ctx, tenant, chat, body.solved)

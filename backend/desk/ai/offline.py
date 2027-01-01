@@ -171,4 +171,11 @@ def check(data: dict, _messages: list) -> dict:
     return {"problems": problems}
 
 
-STEPS = {"match": match, "investigate": investigate, "draft": draft, "check": check}
+def help_(data: dict, _messages: list) -> dict:
+    from ..helpdesk import look_up
+
+    hit = look_up(data["question"])
+    return {"found": bool(hit), "answer": hit["text"] if hit else "", "article_ids": [hit["id"]] if hit else []}
+
+
+STEPS = {"match": match, "investigate": investigate, "draft": draft, "check": check, "help": help_}

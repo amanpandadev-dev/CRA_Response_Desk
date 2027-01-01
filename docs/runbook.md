@@ -45,6 +45,14 @@ The product admin adds companies and their first admins on the **Companies** pag
 
 “Forgot your password?” on the sign-in page only tells these people that someone asked. Check by phone that the request is real, then send the link. It works once, for 72 hours. The old password works until then.
 
+## Help chat
+
+People in the companies ask **Dex**, in the bottom right corner. When Dex cannot help, or they ask for a person, the chat appears for every `operator` under **Help requests**, with a notice. Choose it, join, answer, and end it as solved or not solved.
+
+- Operators get notices inside the app only. Agree who watches the page, and when. Dex tells people that it cannot say how long an answer takes.
+- Add team members with `add-platform-person … --role operator`.
+- A chat never shows a case. To see one, ask a company admin for support access.
+
 ## The Data page
 
 Only a company admin sees **Data**. It lists every kind of data the Desk works with: what it holds, how it comes in, what it is used for and what is there now. Products, parts lists, customers and the company's own vulnerabilities can be added there, one at a time or as a file.

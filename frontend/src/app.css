@@ -164,7 +164,7 @@ kbd { font: 500 12px/18px var(--font); border: 1px solid var(--color-rule-2); pa
 .bell .n { position: absolute; top: -1px; right: -3px; min-width: 18px; padding: 0 4px; font: 500 12px/18px var(--mono); background: var(--color-wait); color: var(--color-wait-ink); }
 .burger { display: none; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; width: 100%; }
-main { padding: 28px 0 72px; }
+main { padding: 28px 0 112px; }
 main:focus { outline: 0; }
 .strip { background: var(--color-cool-soft); border-bottom: 1px solid var(--color-cool-rule); padding: 12px 0; }
 .strip .wrap { display: flex; gap: 8px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
@@ -468,6 +468,43 @@ dialog footer { display: flex; justify-content: flex-end; gap: 8px; position: st
 .pic .rule { stroke-dasharray: 4 3; } .pic .cold { stroke: var(--color-cool); } .pic .cold-t { fill: var(--color-cool); } .pic .ln { stroke: var(--color-rule-2); fill: none; } .pic .ln-hot { stroke: var(--color-ink); fill: none; stroke-width: 1.5; }
 .pic .f-ink { fill: var(--color-ink-2); } .pic .f-hot { fill: var(--color-wait); stroke: var(--color-wait-ink); } .pic .rest { fill: var(--color-bar); } .pic .f-bg { fill: var(--color-paper-2); } .pic .ok { stroke: var(--color-ok); fill: none; stroke-width: 2; }
 
+/* Dex and the help chat */
+.dex { flex: none; display: block; transform-origin: 50% 100%; transition: transform var(--dur) var(--ease); }
+.dex.think { animation: ponder 1.6s ease-in-out infinite alternate; }
+@keyframes ponder { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.dex-open { position: fixed; right: 24px; bottom: 24px; z-index: 3; width: 72px; height: 72px; padding: 0; border: 1px solid var(--color-rule); overflow: visible; display: grid; align-items: end; justify-items: center; }
+.dex-open:hover { background-color: var(--navy); border-color: var(--color-wait); }
+.dex-open:hover .dex { transform: scale(1.06); }
+.dex-open .n { position: absolute; top: -8px; right: -8px; min-width: 24px; padding: 0 6px; font: 500 13px/24px var(--mono); background: var(--color-wait); color: var(--color-wait-ink); }
+body:has(.actions, .pick) .dex-open { bottom: 104px; }
+.helper { position: fixed; right: 24px; bottom: 24px; z-index: 5; width: 400px; height: min(660px, calc(100dvh - 48px)); display: flex; flex-direction: column; background: var(--color-paper-2); border: 1px solid var(--color-ink); animation: rise .28s var(--ease); }
+.helper > header { display: flex; gap: 12px; align-items: flex-end; padding: 12px 12px 0 16px; }
+.helper > header > div { flex: 1; min-width: 0; align-self: center; padding-bottom: 12px; } .helper > header p { color: var(--color-muted); font-size: 14px; } .helper > header button { align-self: flex-start; color: var(--color-ink); }
+.said .face { flex: none; } .said .dex, .state .dex { background-color: var(--navy); } .asks .between { flex-wrap: nowrap; }
+.face.big { background: var(--color-wait); color: var(--color-wait-ink); width: 56px; height: 56px; font-size: 18px; margin-bottom: 12px; }
+.talk { list-style: none; padding: 16px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
+.talk:focus-visible { outline-offset: -2px; }
+.said { display: flex; gap: 8px; align-items: flex-start; max-width: 92%; }
+.said > div { min-width: 0; } .said p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.said > div > p { padding: 8px 12px; background: var(--color-paper-3); }
+.said.team > div > p, .said.person > div > p { background: var(--color-person-soft); }
+.said.own { align-self: flex-end; } .said.own > div > p { background: var(--color-main); color: var(--color-main-ink); }
+.who-said { display: block; font-size: 13px; color: var(--color-muted); margin-bottom: 2px; }
+.from { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--color-muted); } .from > span { flex: 1 1 100%; }
+.note-line { font-size: 13px; color: var(--color-muted); border-top: 1px dashed var(--color-rule); padding-top: 8px; }
+.starters { display: grid; gap: 8px; justify-items: start; padding-left: 40px; } .starters button { white-space: normal; text-align: left; }
+.helper > footer { border-top: 1px solid var(--color-rule); padding: 12px 16px 16px; display: grid; gap: 12px; }
+.offer { display: grid; gap: 8px; justify-items: start; background: var(--color-person-soft); padding: 12px; }
+.after { margin: -4px -8px; }
+.compose { display: grid; gap: 8px; } .compose > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.compose textarea { min-height: 56px; max-height: 160px; resize: none; } .compose button.main.icon { width: 44px; min-height: 44px; padding: 0; }
+.inbox { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.asks { list-style: none; padding: 0; display: grid; gap: 8px; }
+.asks a { display: grid; gap: 4px; padding: 12px 16px; text-decoration: none; background: var(--color-paper-2); border: 1px solid var(--color-rule); } .asks a:hover { border-color: var(--color-rule-2); } .asks a[aria-current] { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.asks time { font-size: 13px; color: var(--color-muted); } .asks .last { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asks .due { justify-self: start; background: var(--color-wait); color: var(--color-wait-ink); padding: 0 8px; font-size: 13px; line-height: 22px; }
+.one .talk { max-height: 52vh; padding: 16px 0; } .one .said { max-width: 64ch; } .one .back { display: none; } .one .compose { margin-top: 8px; }
+
 @media (max-width: 1080px) {
   .app { padding-left: 0; }
   .side { display: none; }
@@ -487,7 +524,12 @@ dialog footer { display: flex; justify-content: flex-end; gap: 8px; position: st
   .lead { grid-template-columns: minmax(0, 1fr); }
   
 }
+@media (max-width: 900px) {
+  .inbox { grid-template-columns: minmax(0, 1fr); } .inbox.with .asks, .pick-one { display: none; } .one .back { display: inline-block; margin-bottom: 12px; }
+}
 @media (max-width: 640px) {
+  .dex-open { right: 16px; bottom: 16px; width: 60px; height: 60px; min-height: 60px; } .dex-open .dex { width: 56px; height: 56px; } body:has(.actions, .pick) .dex-open { bottom: 172px; }
+  .helper { inset: 0; width: auto; height: 100dvh; border: 0; } .app main { padding-bottom: 104px; }
   .wrap { padding: 0 16px; }
   .app main { padding-top: 20px; }
   .find { flex: 1; }
@@ -509,7 +551,7 @@ dialog footer { display: flex; justify-content: flex-end; gap: 8px; position: st
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
 .still *, .still *::before, .still *::after { transition-duration: 0s !important; }
-@media print { .side, .bar, .path, .actions, .messages { display: none; } .app { padding: 0; } .case { display: block; } }
+@media print { .dex-open, .helper, .side, .bar, .path, .actions, .messages { display: none; } .app { padding: 0; } .case { display: block; } }
 
 /* cloth: a fine twill on every large surface, denim on the blue ones. scripts/textures.py draws the tiles. */
 body, .side, .bar, .section, .board, .lead, .next, .timeline, .tabs, .actions, .bones i, dialog { background-image: var(--cloth); background-size: 180px; }

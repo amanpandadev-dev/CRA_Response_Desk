@@ -20,6 +20,7 @@ flowchart LR
 | Services | `backend/desk/*.py` | Cases, facts, clocks, reports, learning, evidence. All rules live here, not in the API or the page |
 | Rules as data | `backend/desk/library` | Deadlines, report fields, countries and CSIRTs, each with a version |
 | AI steps | `backend/desk/ai` | Match, investigate, draft, check. Each returns a suggestion. None writes to the database |
+| Help chat | `backend/desk/helpdesk.py`, `library/help.json` | Dex answers from the articles in `help.json`. Change an article there when the app changes |
 | Queue | `backend/desk/worker.py` | Procrastinate on Postgres. Messages carry ids only |
 | Web | `frontend/src` | Permissions come from the server. Hiding a button is never the protection. All colours, fonts and spacing are set in `app.css`: yellow waits for you, blue is the AI, teal is done, red is late, and black is the main button |
 

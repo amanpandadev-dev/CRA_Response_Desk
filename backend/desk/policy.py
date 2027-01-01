@@ -42,7 +42,10 @@ ACTIONS: dict[str, set[str]] = {
     "oversight.read": INSIDE | {SUPPORT},
     # administration
     "tenant.admin": {ADMIN},
+    # help chat. An auditor may ask too: a question changes nothing in a case
+    "help.use": INSIDE,
     # platform
+    "help.answer": {OPERATOR},         # only chats that somebody handed over
     "ops.read": {OPERATOR},
     "ops.support": {OPERATOR, PRODUCT_ADMIN},  # only with a grant from the company
     "company.manage": {PRODUCT_ADMIN},  # companies, their admins and those admins' password links

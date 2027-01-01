@@ -4,7 +4,7 @@ import type { Case } from '../lib/types'
 import { Button, Empty, money, plain, Region, Section, useAct, useCan, useMe } from '../ui/kit'
 import { Entries, type Entry } from './Ledger'
 
-const STEP: Record<string, string> = { match: 'Match parts', investigate: 'Investigate', draft: 'Draft', check: 'Check' }
+const STEP: Record<string, string> = { match: 'Match parts', investigate: 'Investigate', draft: 'Draft', check: 'Check', help: 'Help chat' }
 
 export function Proof({ c }: { c: Case }) {
   const can = useCan(), act = useAct(), me = useMe()

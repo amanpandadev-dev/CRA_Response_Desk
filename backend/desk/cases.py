@@ -486,7 +486,7 @@ def _report_view(ctx: Ctx, r: dict) -> dict:
         "drafts_left": max(0, reports.MAX_DRAFTS - r["ai_drafts"]), "to_write": reports.ai_todo(ctx, r),
         "fields": reports.fields(ctx, r["id"]),
         "checks": ctx.all("SELECT kind, severity, field, message FROM report_checks WHERE report_id=%s AND content_hash=%s ORDER BY severity, id", r["id"], h) + reports.undecided_matches(ctx, r),
-        "decisions": [d | {"by": names.get(d["decided_by"])} for d in ctx.all("SELECT decision, reason_kind, reason, fields, content_hash, decided_by, decided_at FROM approvals WHERE report_id=%s ORDER BY decided_at", r["id"])],
+        "decisions": [d | {"by": names.get(d["decided_by"])} for d in ctx.all("SELECT decision, reason_kind, reason, fields, content_hash, decided_by, decided_at FROM approvals WHERE report_id=%s ORDER BY decided_at, decision='cancelled'", r["id"])],
         "sent_again": [{"at": x["at"], "by": x["actor"], "note": p["note"]} for x in ctx.all("SELECT at, actor, payload FROM ledger WHERE case_id=%s AND action='report.submitted' AND object_id=%s ORDER BY seq", r["case_id"], str(r["id"]))
                        if (p := json.loads(x["payload"])).get("unchanged_since_rejection") and p.get("note")],
         "filing": ctx.one("SELECT f.*, u.name AS filed_by_name, x.name AS proof_name, x.sha256 AS proof_sha256 FROM filings f JOIN users u ON u.id=f.filed_by JOIN files x ON x.id=f.proof_file_id WHERE report_id=%s", r["id"]),

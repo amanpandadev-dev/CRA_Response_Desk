@@ -1,0 +1,273 @@
+{
+ "note": "What Dex knows. Plain facts about the app, each checked against it. Change an article here when the app changes.",
+ "articles": [
+  {
+   "id": "deadlines",
+   "title": "Which deadlines there are",
+   "text": "The early warning is due 24 hours after you became aware, the notification 72 hours after. The final report follows 14 days after a fix is available for a vulnerability, or one month after the notification for an incident. Nights, weekends and holidays count. Each case shows the time left.",
+   "words": "deadline deadlines due clock 24 72 hours days time late when weekend holiday long",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "open-case",
+   "title": "Open a case",
+   "text": "An analyst opens a case. On Signals, tick one or more signals and choose to open a case from them. Without a signal, use “Open a case” on the Cases page. Then follow the steps on the left of the case. The next one is always marked.",
+   "words": "open new create start case begin first report vulnerability incident",
+   "to": "/signals",
+   "label": "Open Signals"
+  },
+  {
+   "id": "signals",
+   "title": "What a signal is",
+   "text": "A signal is a message, a ticket, an entry from your own list or a hit from a public vulnerability list. An analyst opens a case from it, or dismisses it with a reason. Nothing is reported from a signal alone.",
+   "words": "signal signals dismiss message ticket feed feeds alert kev euvd",
+   "to": "/signals",
+   "label": "Open Signals"
+  },
+  {
+   "id": "match",
+   "title": "Confirm an affected product",
+   "text": "On the Evidence tab of the case, the Desk lists the products that seem to contain the faulty part. An analyst confirms or rejects each one. A product nobody has decided on is left out of the report, and the report says so. A missing one can be added by hand.",
+   "words": "affected product match matches confirm reject missing wrong evidence version",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "no-match",
+   "title": "Why no product was found",
+   "text": "The Desk can only find a product whose version has a parts list (SBOM). Check on Products that the version is there and has its list. The case also needs a CVE that is in the saved public lists. You can always add an affected version by hand on the Evidence tab.",
+   "words": "no match found nothing empty sbom missing cannot find product cve",
+   "to": "/products",
+   "label": "Open Products"
+  },
+  {
+   "id": "awareness",
+   "title": "Record when you became aware",
+   "text": "On the Overview tab of the case, an analyst records the time and what made you certain. This starts the deadlines. If you change it later, an approver confirms the change, unless the new time is earlier. Enter the real time, also when a deadline has then already passed.",
+   "words": "aware awareness time start clock change wrong record moment certain",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "csirt",
+   "title": "Choose the CSIRT",
+   "text": "The coordinating CSIRT is the national team that receives the report. The Desk suggests one from your main establishment. An analyst confirms it on the Overview tab. Another choice needs a reason, because a wrong one can make the report invalid. If you are unsure, ask your legal team.",
+   "words": "csirt authority country national team receive recipient bsi anssi where send choose",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "classify",
+   "title": "Classify a case",
+   "text": "On the Overview tab, an analyst says whether this is an exploited vulnerability, a severe incident or neither. This decides which reports are needed. The Desk makes a suggestion from the facts, and a person decides.",
+   "words": "classify classification incident vulnerability kind type severe exploited neither scope",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "prepare",
+   "title": "Prepare a report",
+   "text": "On the Reports tab, choose the report, then “Prepare with a draft” or “Write it by hand”. Factual fields come from the case facts. Check the wording, change what is not right and send it for approval. Blue means the AI suggested it.",
+   "words": "prepare write draft report text edit wording send approval early warning notification",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "approve",
+   "title": "Approve or reject a report",
+   "text": "An approver opens it from Approvals, reads the exact text and approves or rejects it. Nobody can approve a report they helped to prepare. A rejection needs a reason, and the report goes back to the analyst. Approving locks the text.",
+   "words": "approve approval approver reject waiting locked cannot can't own same person two people four eyes",
+   "to": "/approvals",
+   "label": "Open Approvals"
+  },
+  {
+   "id": "file",
+   "title": "File a report with ENISA",
+   "text": "The Desk never files a report. Once it is approved, your named representative copies the packet to the ENISA platform by hand. Then they record the receipt, the time and a PDF or picture as proof on the Reports tab.",
+   "words": "file filing submit enisa platform send receipt proof representative upload automatically packet",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "after-filing",
+   "title": "Something changed after filing",
+   "text": "Change the fact on the Facts tab. The filed copy stays as it is, and the Desk lists the difference. An analyst then decides: send an update now, or put it in the next report.",
+   "words": "change changed correct correction after filed filing mistake wrong error update difference",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "facts",
+   "title": "Change a fact",
+   "text": "One set of facts feeds every report. An analyst changes them on the Facts tab of the case, and a change needs a reason. Reports that are not filed yet are updated. If one was already approved, its approval is cancelled.",
+   "words": "fact facts change edit member state countries severity value correct field",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "late",
+   "title": "A deadline has passed",
+   "text": "File as soon as you can all the same. The Desk then shows the report as filed late, with the real times. Do not change the awareness time to make it fit. What a late report means for your company is a question for your legal team.",
+   "words": "late missed overdue passed deadline forgot penalty fine too",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "reminders",
+   "title": "Who is reminded, and when",
+   "text": "Before the early warning is due, the team is reminded with 12 hours left, the backup approver with 6 and the manager with 2. Reminders arrive as notices in the app, under the bell. The Desk sends no emails.",
+   "words": "reminder reminders remind notice notices notification email bell alert escalate escalation manager backup",
+   "to": "/notices",
+   "label": "Open Notices"
+  },
+  {
+   "id": "close",
+   "title": "Close a case",
+   "text": "An analyst asks to close it with “Close case” at the top of the case. If a report or update was not filed, an approver has to confirm. Differences after a filing must be decided first. A closed case cannot be opened again, so open a new one and link it.",
+   "words": "close closing finish end done reopen case archive",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "evidence-pack",
+   "title": "Download the evidence pack",
+   "text": "On the Proof tab of the case, an approver or auditor downloads one file with the facts, every report, the approvals, the proof and the ledger entries. It contains its own check, so a later change can be found.",
+   "words": "evidence pack export download proof audit auditor zip file case",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "ledger",
+   "title": "What the ledger is",
+   "text": "The ledger records who did what and when. Each entry is sealed with the one before it, so a later change shows. Nobody can edit or delete an entry. Approvers, auditors and admins can read it.",
+   "words": "ledger log history audit who did trail record delete entry tamper",
+   "to": "/ledger",
+   "label": "Open Ledger"
+  },
+  {
+   "id": "upload-sbom",
+   "title": "Upload a parts list (SBOM)",
+   "text": "An admin opens Data and chooses “Upload a parts list”. It is one JSON file for each product version, in CycloneDX or SPDX format. The product and its version have to exist first. With an ERP connection, lists can also come in by themselves.",
+   "words": "sbom upload parts list cyclonedx spdx json import component components software bill materials",
+   "to": "/data",
+   "label": "Open Data"
+  },
+  {
+   "id": "products",
+   "title": "Add a product or version",
+   "text": "An admin adds products and their versions on the Data page or on Products. Each version then needs its parts list, or the Desk cannot check it.",
+   "words": "product products version add new create",
+   "to": "/products",
+   "label": "Open Products"
+  },
+  {
+   "id": "customers",
+   "title": "Add customers and units",
+   "text": "An admin adds them on the Data page: one by one, as a CSV file, or from the ERP. The Desk uses the countries and numbers in the reports. Names and contacts never go to the AI.",
+   "words": "customer customers units installed countries csv import add list upload",
+   "to": "/data",
+   "label": "Open Data"
+  },
+  {
+   "id": "erp",
+   "title": "Connect your ERP",
+   "text": "An admin sets up the ERP connection in Settings. The Desk then reads products, parts lists, customers and your vulnerability list every five minutes. “Read now” on the Data page reads at once and shows what went wrong, if anything.",
+   "words": "erp connect connection supabase sync integration api database read automatic setup",
+   "to": "/admin",
+   "label": "Open Settings"
+  },
+  {
+   "id": "password",
+   "title": "Forgotten or new password",
+   "text": "To change your password, open Account and choose Change. It needs at least 12 characters. If you forgot it, use “Forgot your password?” on the sign-in page. Your admin then sees the request and gives you a link. After five wrong tries an account is locked for 15 minutes.",
+   "words": "password forgot forgotten reset change login sign locked account link",
+   "to": "/account",
+   "label": "Open Account"
+  },
+  {
+   "id": "people",
+   "title": "Add or remove a person",
+   "text": "An admin does this in Settings, under People. New people get a role: analyst, approver, auditor or admin. Duties such as representative or backup approver are set there too. Removing access takes effect at once.",
+   "words": "user users person people colleague add invite remove access role account employee duty duties representative",
+   "to": "/admin",
+   "label": "Open Settings"
+  },
+  {
+   "id": "roles",
+   "title": "What each role may do",
+   "text": "Analysts open cases and prepare reports. Approvers approve or reject them, and the named representative records the filing. Auditors read everything and export proof. Admins manage people, data and settings. Your role is shown at the bottom of the menu.",
+   "words": "role roles permission permissions allowed may can't cannot rights analyst approver auditor admin button missing",
+   "to": "/account",
+   "label": "Open Account"
+  },
+  {
+   "id": "ai",
+   "title": "What the AI does",
+   "text": "The AI suggests: similar part names, a finding, wording and contradictions. It cannot approve, send or file anything, and a person decides each time. Customer names and contacts are never sent to it. An admin can switch it off on Oversight, and everything can then be done by hand.",
+   "words": "ai artificial intelligence model suggestion trust data switch off privacy claude gpt use",
+   "to": "/oversight",
+   "label": "Open Oversight"
+  },
+  {
+   "id": "ai-off",
+   "title": "The AI gives no draft",
+   "text": "The AI can be switched off, paused after failures, or stopped by the daily cost cap. Oversight shows which. The deadlines go on, so write the report by hand in the meantime. That always works.",
+   "words": "ai draft not working fails failed paused stuck cap error slow unavailable",
+   "to": "/oversight",
+   "label": "Open Oversight"
+  },
+  {
+   "id": "learning",
+   "title": "Teach the Desk from a correction",
+   "text": "When an analyst rejects a suggested match, it appears on Learning. An approver accepts or refuses it. It is used only if a test with sample cases shows that nothing gets missed. What your company teaches the Desk stays in your company.",
+   "words": "learning learn correction teach rule improve wrong suggestion again",
+   "to": "/learning",
+   "label": "Open Learning"
+  },
+  {
+   "id": "ticket",
+   "title": "Ask engineering for a fix",
+   "text": "On the Overview tab, an analyst writes a ticket for the fix. An approver releases it before it goes out. An admin connects the ticket tool in Settings.",
+   "words": "ticket engineering fix github servicenow issue developer jira",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "support-access",
+   "title": "Let platform support look at your data",
+   "text": "Platform staff cannot read your cases. If they need to, an admin lets one person in from Settings with “Let support in”. They can only read, for up to 24 hours, and the visit is in your ledger.",
+   "words": "support access platform staff read look grant let see privacy data",
+   "to": "/admin",
+   "label": "Open Settings"
+  },
+  {
+   "id": "advisory",
+   "title": "Tell your customers",
+   "text": "Use “User advisory” on the Reports tab. It is prepared and approved like the other reports, but it is not filed with ENISA. Your company sends it to its customers itself.",
+   "words": "advisory inform tell customers users notify publish message",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "find",
+   "title": "Find a case or page",
+   "text": "Press Ctrl K, or ⌘K on a Mac, or use the box at the top. Type a case number, a title or the name of a page.",
+   "words": "find search shortcut keyboard where navigate look",
+   "to": "/cases",
+   "label": "Open Cases"
+  },
+  {
+   "id": "theme",
+   "title": "Dark or light look",
+   "text": "The moon or sun in the top bar switches between the light and dark theme. Your browser remembers the choice.",
+   "words": "dark light theme mode colour color look night"
+  },
+  {
+   "id": "legal",
+   "title": "Questions about the law",
+   "text": "I can explain how the Desk works, but not what the law means for your company. Whether you must report, and what happens if you do not, is for your legal team. The reporting duties are in Article 14 of the Cyber Resilience Act.",
+   "words": "law legal lawyer must obliged obligation penalty fine fined liable liability article regulation cra act need report advice"
+  }
+ ]
+}

@@ -15,6 +15,7 @@
 | Ticket to engineering | None | None | Analyst asks, approver releases |
 | Learn from a correction | Test against the gold set. Use only if recall does not fall | None | A second person accepts first |
 | Close without all reports | None | None | Two people |
+| Answer a question about the Desk | Dex finds the help article by its words when the AI is off or fails | Words an answer from the help articles only. Sees no case | Decides whether to ask for a person. Someone from the development team then answers |
 
 ## What stops the AI
 
